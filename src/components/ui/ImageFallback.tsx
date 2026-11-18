@@ -23,18 +23,22 @@ export const ImageFallback: React.FC<ImageFallbackProps> = ({
 
   if (hasError || !src) {
     return (
-      <div 
-        className={`w-full h-full min-h-[160px] bg-[#1A1612] text-[#FAF6F0] flex flex-col items-center justify-center p-6 text-center border border-[#2D2720] rounded-xs ${aspectRatio} ${className}`}
+      <div
+        className={`w-full h-full min-h-[160px] bg-[#181512] text-[#FAF6F0] flex flex-col items-center justify-center p-6 text-center border border-[#28231D] ${aspectRatio} ${className}`}
       >
-        <Package className="w-7 h-7 text-[#FDAA27] mb-2 opacity-90" />
-        <span className="font-serif text-xs font-bold uppercase tracking-widest text-[#FAF6F0]">AFANDI INTERNATIONAL</span>
-        <span className="font-sans text-[11px] text-[#A89E90] mt-1 max-w-[200px] line-clamp-2">{fallbackText || "PRODUCT SPEC ARCHIVE"}</span>
+        <Package className="w-6 h-6 text-[#FDAA27] mb-2 opacity-85" />
+        <span className="font-serif text-xs font-semibold uppercase tracking-widest text-[#FAF6F0]">
+          AFANDI INTERNATIONAL
+        </span>
+        <span className="font-sans text-xs text-[#9E9486] mt-1 max-w-[200px] line-clamp-2">
+          {fallbackText || 'Product Specification'}
+        </span>
       </div>
     );
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#1A1612] ${className}`}>
+    <div className={`relative overflow-hidden bg-[#181512] ${className}`}>
       <img
         src={src}
         alt={alt}

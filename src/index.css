@@ -1,57 +1,68 @@
 @import "tailwindcss";
 
 @theme {
+  --color-obsidian: #12100E;
+  --color-obsidian-elevated: #181512;
+  --color-obsidian-surface: #1F1B17;
+  --color-hairline: #28231D;
+
   --color-warm-ivory: #FAF6F0;
-  --color-soft-beige: #F3EDE2;
-  --color-off-white: #FFFFFF;
-  
+  --color-soft-stone: #D6CEC2;
+  --color-muted-taupe: #9E9486;
+
   --color-amber-gold: #FDAA27;
   --color-amber-dark: #D98A10;
-  --color-amber-light: #FCEFD7;
-  
-  --color-[#FAF6F0]: #FAF6F0;
-  --color-[#F3EDE2]: #F3EDE2;
-  --color-[#FFFFFF]: #FFFFFF;
-  
-  --color-[#12100E]: #12100E;
-  --color-[#1B1814]: #1B1814;
-  --color-[#6E6457]: #6E6457;
-  --color-[#FDAA27]: #FDAA27;
-  --color-[#D98A10]: #D98A10;
-  --color-[#E3D8C8]: #E3D8C8;
 
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-heading: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Inter', 'Manrope', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 @layer base {
+  html {
+    background-color: #12100E;
+    color: #FAF6F0;
+  }
+
   body {
     font-family: var(--font-sans);
-    background-color: #FAF6F0;
-    color: #12100E;
+    background-color: #12100E;
+    color: #FAF6F0;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-serif);
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
   }
 }
 
-/* Elegant Luxury Scrollbar */
+/* Refined Obsidian Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
   background: #12100E;
 }
 ::-webkit-scrollbar-thumb {
-  background: #3B342C;
-  border-radius: 3px;
+  background: #332D26;
+  border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #FDAA27;
 }
 
+/* Hide horizontal scrollbar on clean tab strips while retaining touch scroll */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -5,18 +5,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { companyInfo } from '../data/company';
 import { useDocumentSEO } from '../hooks/useDocumentSEO';
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  MessageSquare, 
-  Send, 
-  CheckCircle2, 
-  ExternalLink, 
+import {
+  Send,
+  CheckCircle2,
+  ExternalLink,
   AlertCircle,
-  ClipboardList,
-  Sparkles,
-  Globe
+  MessageSquare,
 } from 'lucide-react';
 
 const contactSchema = z.object({
@@ -33,42 +27,39 @@ type ContactFormData = z.infer<typeof contactSchema>;
 export const ContactPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const subjectParam = searchParams.get('subject') || '';
-  const isProductInquiry = searchParams.get('type') === 'product_inquiry' || subjectParam.length > 0;
+  const isProductInquiry =
+    searchParams.get('type') === 'product_inquiry' || subjectParam.length > 0;
 
   useDocumentSEO({
-    title: isProductInquiry 
-      ? 'Product Related Inquiry Form | AFANDI INTERNATIONAL' 
+    title: isProductInquiry
+      ? 'Product Related Inquiry Form | AFANDI INTERNATIONAL'
       : 'Contact Us | AFANDI INTERNATIONAL Official Desk',
-    description: 'Get in touch with AFANDI INTERNATIONAL headquarters. Submit formal product inquiries, material specification questions, and custom corporate requests.',
+    description:
+      'Get in touch with AFANDI INTERNATIONAL headquarters. Submit formal product inquiries, material specification questions, and custom corporate requests.',
     canonicalPath: '/contact',
     schema: [
       {
-        "@context": "https://schema.org",
-        "@type": "ContactPage",
-        "name": "AFANDI INTERNATIONAL Contact & Product Inquiry Desk",
-        "url": "https://afandi-int.com/contact",
-        "email": "info@afandi-int.com",
-        "telephone": "+18005552326"
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        name: 'AFANDI INTERNATIONAL Contact & Product Inquiry Desk',
+        url: 'https://afandi-int.com/contact',
+        email: 'info@afandi-int.com',
+        telephone: '+18005552326',
       },
       {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Portal', item: 'https://afandi-int.com/' },
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Portal",
-            "item": "https://afandi-int.com/"
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Contact & Inquiry',
+            item: 'https://afandi-int.com/contact',
           },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Contact & Inquiry",
-            "item": "https://afandi-int.com/contact"
-          }
-        ]
-      }
-    ]
+        ],
+      },
+    ],
   });
 
   useEffect(() => {
@@ -88,7 +79,7 @@ export const ContactPage: React.FC = () => {
     defaultValues: {
       subject: subjectParam || (isProductInquiry ? 'Product Related Specification Inquiry' : ''),
       productCategory: 'Gearwear - Gloves & Handwear',
-    }
+    },
   });
 
   useEffect(() => {
@@ -98,280 +89,304 @@ export const ContactPage: React.FC = () => {
   }, [subjectParam, setValue]);
 
   const onSubmit = (data: ContactFormData) => {
-    const subject = encodeURIComponent(`[AFANDI INTERNATIONAL Product Inquiry] ${data.subject}`);
+    const subject = encodeURIComponent(`[AFANDI INTERNATIONAL Inquiry] ${data.subject}`);
     const body = encodeURIComponent(
-      `Full Name: ${data.fullName}\nEmail: ${data.email}\nPhone: ${data.phone || 'N/A'}\nProduct Category: ${data.productCategory || 'N/A'}\n\nInquiry Details / Requirements:\n${data.message}`
+      `Full Name: ${data.fullName}\nEmail: ${data.email}\nPhone: ${
+        data.phone || 'N/A'
+      }\nProduct Category: ${data.productCategory || 'N/A'}\n\nInquiry Details:\n${data.message}`
     );
     const generatedMailto = `mailto:${companyInfo.email}?subject=${subject}&body=${body}`;
-    
+
     setMailtoUrl(generatedMailto);
     setFormSubmitted(true);
-    
     window.location.href = generatedMailto;
   };
 
-  const whatsappUrl = `https://wa.me/${companyInfo.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-    "Hello AFANDI INTERNATIONAL, I would like to inquire about your product collections and specifications."
+  const whatsappUrl = `https://wa.me/${companyInfo.whatsapp.replace(
+    /[^0-9]/g,
+    ''
+  )}?text=${encodeURIComponent(
+    'Hello AFANDI INTERNATIONAL, I would like to inquire about your product collections and specifications.'
   )}`;
 
   return (
-    <div className="pt-28 pb-20 min-h-screen bg-[#12100E] text-[#FAF6F0]">
+    <div className="pt-24 sm:pt-28 pb-20 min-h-screen bg-[#12100E] text-[#FAF6F0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FDAA27]/15 border border-[#FDAA27]/30 text-[#FDAA27] text-xs font-mono font-bold tracking-widest uppercase rounded-xs">
-            <ClipboardList className="w-3.5 h-3.5" />
-            <span>OFFICIAL PRODUCT INQUIRY & CONTACT DESK</span>
-          </div>
-
-          <h1 className="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl text-[#FAF6F0]">
-            Product Related Inquiry Form
+        {/* Editorial Masthead */}
+        <div className="border-b border-[#28231D] pb-8 max-w-3xl space-y-3">
+          <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#FDAA27]">
+            Contact &amp; Product Inquiry Desk
+          </p>
+          <h1 className="font-serif font-semibold text-4xl sm:text-5xl text-[#FAF6F0] leading-tight">
+            {isProductInquiry ? 'Product Related Inquiry' : 'Headquarters Contact'}
           </h1>
-          <p className="font-sans text-sm sm:text-base text-[#D8CFBF] font-normal max-w-xl mx-auto">
-            Submit formal inquiries regarding gearwear handwear, tactical gloves, apparel shells, leather wallets, or bespoke corporate manufacturing specifications.
+          <p className="font-sans text-sm sm:text-base text-[#9E9486] leading-relaxed">
+            Submit inquiries regarding gearwear, handwear gloves, outerwear shells, leather goods, or custom production requirements.
           </p>
         </div>
 
-        {/* 2 Column Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          
-          {/* Left Column: Form */}
-          <div className="lg:col-span-7 bg-[#1A1612] p-8 sm:p-10 rounded-xs border border-[#2D2720] space-y-6 shadow-2xl">
-            <div className="border-b border-[#2D2720] pb-4 flex items-center justify-between">
-              <div>
-                <h2 className="font-serif font-bold text-2xl text-[#FAF6F0]">Product Inquiry Details</h2>
-                <p className="font-sans text-xs text-[#A89E90] mt-1 font-normal">
-                  All requests are processed directly by our international product development division.
-                </p>
-              </div>
-              <Sparkles className="w-5 h-5 text-[#FDAA27]" />
+        {/* 12-Column Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Column: Inquiry Form */}
+          <div className="lg:col-span-7 bg-[#181512] p-6 sm:p-10 border border-[#28231D] space-y-6">
+            <div className="border-b border-[#28231D] pb-4">
+              <h2 className="font-serif font-semibold text-2xl text-[#FAF6F0]">
+                Inquiry Details
+              </h2>
+              <p className="font-sans text-xs text-[#9E9486] mt-1">
+                Direct dispatch to our product development desk at {companyInfo.email}.
+              </p>
             </div>
 
             {formSubmitted ? (
-              <div className="p-8 bg-[#221D18] border border-[#FDAA27] rounded-xs space-y-4 text-center font-sans">
-                <CheckCircle2 className="w-12 h-12 text-[#FDAA27] mx-auto" />
-                <h3 className="font-serif font-bold text-2xl sm:text-3xl text-[#FAF6F0]">Inquiry Dispatched</h3>
-                <p className="text-sm sm:text-base text-[#D8CFBF] font-normal">
-                  Your default email application has opened with your pre-filled inquiry. If it did not launch automatically, click the button below.
+              <div className="p-8 bg-[#12100E] border border-[#FDAA27]/60 space-y-4 text-center font-sans">
+                <CheckCircle2 className="w-10 h-10 text-[#FDAA27] mx-auto" />
+                <h3 className="font-serif font-semibold text-2xl text-[#FAF6F0]">
+                  Inquiry Ready
+                </h3>
+                <p className="text-sm text-[#D6CEC2] max-w-md mx-auto">
+                  Your default email application has opened with your pre-filled inquiry. If it did not launch automatically, select the button below.
                 </p>
                 <div className="pt-2">
                   <a
                     href={mailtoUrl}
-                    className="inline-flex items-center gap-2 px-8 py-4 bg-[#FDAA27] text-[#12100E] text-sm font-bold uppercase tracking-wider rounded-xs shadow-md hover:bg-[#D98A10] transition-colors"
+                    className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#FDAA27] text-[#12100E] text-xs font-semibold uppercase tracking-wider hover:bg-[#E5971C] transition-colors"
                   >
-                    <span>Launch Email Application</span>
-                    <ExternalLink className="w-4 h-4 text-[#12100E]" />
+                    <span>Open Email Client</span>
+                    <ExternalLink className="w-4 h-4" />
                   </a>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 font-sans text-sm">
-                
-                {/* Product Category Target */}
                 <div className="space-y-1.5">
-                  <label className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FDAA27]">
-                    PRODUCT DIVISION / TARGET CATEGORY
+                  <label
+                    htmlFor="productCategory"
+                    className="block text-xs font-medium text-[#D6CEC2]"
+                  >
+                    Product Division / Category
                   </label>
                   <select
+                    id="productCategory"
                     {...register('productCategory')}
-                    className="w-full px-4 py-3.5 text-sm sm:text-base bg-[#221D18] border border-[#2D2720] rounded-xs text-[#FAF6F0] focus:outline-none focus:border-[#FDAA27] font-medium"
+                    className="w-full px-3.5 py-3 text-sm bg-[#12100E] border border-[#28231D] text-[#FAF6F0] focus:outline-none focus:border-[#FDAA27] transition-colors"
                   >
-                    <option value="Gearwear - Gloves & Handwear" className="bg-[#1A1612]">Gearwear: Gloves & Handwear (Tactical / Workwear / Thermal)</option>
-                    <option value="Gearwear - Jackets & Outerwear" className="bg-[#1A1612]">Gearwear: Jackets & Weatherproof Outerwear</option>
-                    <option value="Gearwear - Trousers & Workwear" className="bg-[#1A1612]">Gearwear: Trousers & Minimalist Cargo Pants</option>
-                    <option value="Gearwear - Vests & Layers" className="bg-[#1A1612]">Gearwear: Thermal Gilets & Mid-Layers</option>
-                    <option value="Accessories - Wallets & Leather Pouches" className="bg-[#1A1612]">Accessories: Full-Grain Leather Wallets & Folios</option>
-                    <option value="Accessories - Bags & Backpacks" className="bg-[#1A1612]">Accessories: Waxed Canvas & Cordura® Backpacks</option>
-                    <option value="Accessories - Belts & Webbing" className="bg-[#1A1612]">Accessories: Woven Webbing & Tactical Belts</option>
-                    <option value="Accessories - Hardware & Clips" className="bg-[#1A1612]">Accessories: Solid Marine Bronze Hardware & Clips</option>
-                    <option value="General Corporate Partnership" className="bg-[#1A1612]">General Corporate / Manufacturing Partnership</option>
+                    <option value="Gearwear - Gloves & Handwear">
+                      Gearwear: Gloves &amp; Handwear
+                    </option>
+                    <option value="Gearwear - Jackets & Outerwear">
+                      Gearwear: Jackets &amp; Weatherproof Outerwear
+                    </option>
+                    <option value="Gearwear - Trousers & Workwear">
+                      Gearwear: Trousers &amp; Workwear
+                    </option>
+                    <option value="Gearwear - Vests & Layers">
+                      Gearwear: Vests &amp; Mid-Layers
+                    </option>
+                    <option value="Accessories - Wallets & Leather Pouches">
+                      Accessories: Leather Wallets &amp; Folios
+                    </option>
+                    <option value="Accessories - Bags & Backpacks">
+                      Accessories: Canvas &amp; Leather Backpacks
+                    </option>
+                    <option value="Accessories - Belts & Webbing">
+                      Accessories: Woven Webbing &amp; Utility Belts
+                    </option>
+                    <option value="Accessories - Hardware & Clips">
+                      Accessories: Solid Bronze Hardware &amp; Clips
+                    </option>
+                    <option value="General Corporate Partnership">
+                      General Corporate &amp; Manufacturing Partnership
+                    </option>
                   </select>
                 </div>
 
-                {/* Name & Email */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
-                    <label className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FDAA27]">
-                      YOUR FULL NAME <span className="text-[#FDAA27]">*</span>
+                    <label
+                      htmlFor="fullName"
+                      className="block text-xs font-medium text-[#D6CEC2]"
+                    >
+                      Full Name <span className="text-[#FDAA27]">*</span>
                     </label>
                     <input
+                      id="fullName"
                       type="text"
                       {...register('fullName')}
-                      placeholder="e.g. Julian Vance"
-                      className="w-full px-4 py-3.5 text-sm sm:text-base bg-[#221D18] border border-[#2D2720] rounded-xs text-[#FAF6F0] placeholder:text-[#786E61] focus:outline-none focus:border-[#FDAA27] font-medium"
+                      placeholder="Julian Vance"
+                      className="w-full px-3.5 py-3 text-sm bg-[#12100E] border border-[#28231D] text-[#FAF6F0] placeholder:text-[#9E9486]/50 focus:outline-none focus:border-[#FDAA27] transition-colors"
                     />
                     {errors.fullName && (
-                      <span className="text-xs text-red-400 flex items-center gap-1 mt-1 font-semibold">
-                        <AlertCircle className="w-3.5 h-3.5" /> {errors.fullName.message}
+                      <span className="text-xs text-red-400 flex items-center gap-1 mt-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{errors.fullName.message}</span>
                       </span>
                     )}
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FDAA27]">
-                      WORK / BUSINESS EMAIL <span className="text-[#FDAA27]">*</span>
+                    <label htmlFor="email" className="block text-xs font-medium text-[#D6CEC2]">
+                      Work Email <span className="text-[#FDAA27]">*</span>
                     </label>
                     <input
+                      id="email"
                       type="email"
                       {...register('email')}
-                      placeholder="e.g. julian@organization.com"
-                      className="w-full px-4 py-3.5 text-sm sm:text-base bg-[#221D18] border border-[#2D2720] rounded-xs text-[#FAF6F0] placeholder:text-[#786E61] focus:outline-none focus:border-[#FDAA27] font-medium"
+                      placeholder="julian@organization.com"
+                      className="w-full px-3.5 py-3 text-sm bg-[#12100E] border border-[#28231D] text-[#FAF6F0] placeholder:text-[#9E9486]/50 focus:outline-none focus:border-[#FDAA27] transition-colors"
                     />
                     {errors.email && (
-                      <span className="text-xs text-red-400 flex items-center gap-1 mt-1 font-semibold">
-                        <AlertCircle className="w-3.5 h-3.5" /> {errors.email.message}
+                      <span className="text-xs text-red-400 flex items-center gap-1 mt-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{errors.email.message}</span>
                       </span>
                     )}
                   </div>
                 </div>
 
-                {/* Phone & Subject */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
-                    <label className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#A89E90]">
-                      DIRECT PHONE NUMBER
+                    <label htmlFor="phone" className="block text-xs font-medium text-[#9E9486]">
+                      Direct Phone (Optional)
                     </label>
                     <input
+                      id="phone"
                       type="tel"
                       {...register('phone')}
                       placeholder="+1 (555) 000-0000"
-                      className="w-full px-4 py-3.5 text-sm sm:text-base bg-[#221D18] border border-[#2D2720] rounded-xs text-[#FAF6F0] placeholder:text-[#786E61] focus:outline-none focus:border-[#FDAA27] font-medium"
+                      className="w-full px-3.5 py-3 text-sm bg-[#12100E] border border-[#28231D] text-[#FAF6F0] placeholder:text-[#9E9486]/50 focus:outline-none focus:border-[#FDAA27] transition-colors"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FDAA27]">
-                      INQUIRY SUBJECT <span className="text-[#FDAA27]">*</span>
+                    <label htmlFor="subject" className="block text-xs font-medium text-[#D6CEC2]">
+                      Subject <span className="text-[#FDAA27]">*</span>
                     </label>
                     <input
+                      id="subject"
                       type="text"
                       {...register('subject')}
-                      placeholder="e.g. Tactical Operator Gloves Spec-Sheet Request"
-                      className="w-full px-4 py-3.5 text-sm sm:text-base bg-[#221D18] border border-[#2D2720] rounded-xs text-[#FAF6F0] placeholder:text-[#786E61] focus:outline-none focus:border-[#FDAA27] font-medium"
+                      placeholder="Specification or sample inquiry"
+                      className="w-full px-3.5 py-3 text-sm bg-[#12100E] border border-[#28231D] text-[#FAF6F0] placeholder:text-[#9E9486]/50 focus:outline-none focus:border-[#FDAA27] transition-colors"
                     />
                     {errors.subject && (
-                      <span className="text-xs text-red-400 flex items-center gap-1 mt-1 font-semibold">
-                        <AlertCircle className="w-3.5 h-3.5" /> {errors.subject.message}
+                      <span className="text-xs text-red-400 flex items-center gap-1 mt-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{errors.subject.message}</span>
                       </span>
                     )}
                   </div>
                 </div>
 
-                {/* Message */}
                 <div className="space-y-1.5">
-                  <label className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FDAA27]">
-                    SPECIFICATION REQUIREMENTS & DETAILS <span className="text-[#FDAA27]">*</span>
+                  <label htmlFor="message" className="block text-xs font-medium text-[#D6CEC2]">
+                    Specification Details <span className="text-[#FDAA27]">*</span>
                   </label>
                   <textarea
+                    id="message"
                     rows={5}
                     {...register('message')}
-                    placeholder="Provide details regarding material requirements, sizing needs, testing standards, or technical questions..."
-                    className="w-full px-4 py-3.5 text-sm sm:text-base bg-[#221D18] border border-[#2D2720] rounded-xs text-[#FAF6F0] placeholder:text-[#786E61] focus:outline-none focus:border-[#FDAA27] font-medium"
+                    placeholder="Include material preferences, sizing requirements, reference product codes, or questions..."
+                    className="w-full px-3.5 py-3 text-sm bg-[#12100E] border border-[#28231D] text-[#FAF6F0] placeholder:text-[#9E9486]/50 focus:outline-none focus:border-[#FDAA27] transition-colors"
                   />
                   {errors.message && (
-                    <span className="text-xs text-red-400 flex items-center gap-1 mt-1 font-semibold">
-                      <AlertCircle className="w-3.5 h-3.5" /> {errors.message.message}
+                    <span className="text-xs text-red-400 flex items-center gap-1 mt-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      <span>{errors.message.message}</span>
                     </span>
                   )}
                 </div>
 
-                {/* Submit Button */}
                 <div className="pt-2">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#FDAA27] hover:bg-[#D98A10] text-[#12100E] text-sm font-bold uppercase tracking-wider rounded-xs transition-all active:scale-95 disabled:opacity-50 cursor-pointer shadow-md"
+                    className="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#FDAA27] hover:bg-[#E5971C] text-[#12100E] text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-50 cursor-pointer"
                   >
-                    <Send className="w-4 h-4 text-[#12100E]" />
-                    <span>TRANSMIT PRODUCT INQUIRY</span>
+                    <Send className="w-4 h-4" />
+                    <span>Send Product Inquiry</span>
                   </button>
                 </div>
-
               </form>
             )}
-
           </div>
 
-          {/* Right Column: Contact Details */}
-          <div className="lg:col-span-5 space-y-6 font-sans">
-            
-            {/* Info Box */}
-            <div className="bg-[#1A1612] p-8 rounded-xs border border-[#2D2720] space-y-6 shadow-2xl">
-              <h3 className="font-serif font-bold text-2xl sm:text-3xl text-[#FAF6F0]">Headquarters Contact</h3>
+          {/* Right Column: Headquarters Contact Ledger & Map */}
+          <div className="lg:col-span-5 space-y-8 font-sans">
+            <div className="space-y-4">
+              <h2 className="font-serif font-semibold text-2xl text-[#FAF6F0]">
+                Direct Channels
+              </h2>
 
-              <div className="space-y-5 text-sm sm:text-base text-[#D8CFBF]">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#FDAA27] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-[#FAF6F0] block text-xs font-bold uppercase tracking-wider">Atelier Complex</strong>
-                    <span className="font-normal text-[#A89E90]">{companyInfo.address}</span>
-                  </div>
+              <dl className="border-y border-[#28231D] divide-y divide-[#28231D] text-sm">
+                <div className="py-3.5 space-y-1">
+                  <dt className="text-xs font-medium text-[#9E9486]">Studio Complex</dt>
+                  <dd className="text-[#D6CEC2]">{companyInfo.address}</dd>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-[#FDAA27] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-[#FAF6F0] block text-xs font-bold uppercase tracking-wider">Direct Telephone</strong>
-                    <a href={`tel:${companyInfo.phone}`} className="hover:text-[#FDAA27] font-semibold text-[#FAF6F0] transition-colors">{companyInfo.phone}</a>
-                  </div>
+                <div className="py-3.5 flex items-baseline justify-between gap-4">
+                  <dt className="text-xs font-medium text-[#9E9486]">Telephone</dt>
+                  <dd>
+                    <a
+                      href={`tel:${companyInfo.phone}`}
+                      className="text-[#FAF6F0] hover:text-[#FDAA27] font-medium tabular-nums transition-colors"
+                    >
+                      {companyInfo.phone}
+                    </a>
+                  </dd>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-[#FDAA27] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-[#FAF6F0] block text-xs font-bold uppercase tracking-wider">Official Email</strong>
-                    <a href={`mailto:${companyInfo.email}`} className="hover:text-[#FDAA27] font-semibold text-[#FDAA27] transition-colors">{companyInfo.email}</a>
-                  </div>
+                <div className="py-3.5 flex items-baseline justify-between gap-4">
+                  <dt className="text-xs font-medium text-[#9E9486]">Official Email</dt>
+                  <dd>
+                    <a
+                      href={`mailto:${companyInfo.email}`}
+                      className="text-[#FDAA27] hover:text-[#FAF6F0] font-medium transition-colors"
+                    >
+                      {companyInfo.email}
+                    </a>
+                  </dd>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <Globe className="w-5 h-5 text-[#FDAA27] shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-[#FAF6F0] block text-xs font-bold uppercase tracking-wider">Official Domain</strong>
-                    <a href={companyInfo.website} className="hover:text-[#FDAA27] font-semibold text-[#FAF6F0] transition-colors tracking-wider uppercase font-mono text-xs">{companyInfo.domain}</a>
-                  </div>
+                <div className="py-3.5 flex items-baseline justify-between gap-4">
+                  <dt className="text-xs font-medium text-[#9E9486]">Domain</dt>
+                  <dd>
+                    <a
+                      href={companyInfo.website}
+                      className="font-mono text-xs text-[#D6CEC2] hover:text-[#FDAA27] transition-colors"
+                    >
+                      {companyInfo.domain}
+                    </a>
+                  </dd>
                 </div>
-              </div>
+              </dl>
 
-              {/* WhatsApp Configurable Link */}
-              <div className="pt-4 border-t border-[#2D2720]">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#221D18] hover:bg-[#2D2720] text-[#FAF6F0] hover:text-[#FDAA27] text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xs border border-[#2D2720] transition-all"
-                >
-                  <MessageSquare className="w-4 h-4 text-[#FDAA27]" />
-                  <span>Connect via WhatsApp</span>
-                  <ExternalLink className="w-4 h-4 text-[#FDAA27]" />
-                </a>
-              </div>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#181512] hover:border-[#FDAA27] text-[#FAF6F0] hover:text-[#FDAA27] text-xs font-semibold uppercase tracking-wider border border-[#28231D] transition-colors"
+              >
+                <MessageSquare className="w-4 h-4 text-[#FDAA27]" />
+                <span>Connect via WhatsApp</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
             </div>
 
-            {/* Google Maps Embed Placeholder */}
-            <div className="bg-[#1A1612] p-4 rounded-xs border border-[#2D2720] space-y-2">
-              <h4 className="text-[10px] font-bold uppercase tracking-wider text-[#A89E90]">
-                STUDIO LOCATION MAP
-              </h4>
-              <div className="rounded-xs overflow-hidden border border-[#2D2720] aspect-16/9 bg-[#0E0C0A]">
-                <iframe
-                  title="AFANDI INTERNATIONAL Headquarters Location"
-                  src={companyInfo.googleMapsEmbedUrl}
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen={false}
-                  loading="lazy"
-                  className="w-full h-full opacity-85 hover:opacity-100 transition-opacity"
-                />
-              </div>
+            <div className="border border-[#28231D] overflow-hidden aspect-16/9 bg-[#0E0C0A]">
+              <iframe
+                title="AFANDI INTERNATIONAL Headquarters Location"
+                src={companyInfo.googleMapsEmbedUrl}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen={false}
+                loading="lazy"
+                className="w-full h-full opacity-85 hover:opacity-100 transition-opacity"
+              />
             </div>
-
           </div>
-
         </div>
-
       </div>
     </div>
   );

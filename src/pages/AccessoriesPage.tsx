@@ -6,18 +6,7 @@ import { ProductCard } from '../components/products/ProductCard';
 import { ProductFilterSearch } from '../components/products/ProductFilterSearch';
 import { ProductFilterState } from '../types/product';
 import { useDocumentSEO } from '../hooks/useDocumentSEO';
-import { 
-  Briefcase, 
-  PackageSearch, 
-  ArrowRight, 
-  Sparkles, 
-  Compass, 
-  Layers, 
-  Key,
-  CheckCircle2,
-  SlidersHorizontal,
-  Home
-} from 'lucide-react';
+import { PackageSearch, ArrowRight } from 'lucide-react';
 
 interface SubCategoryMeta {
   title: string;
@@ -25,105 +14,105 @@ interface SubCategoryMeta {
   description: string;
   image: string;
   imageAlt: string;
-  badges: string[];
+  highlights: string[];
 }
 
 const accessoriesCategoryMeta: Record<string, SubCategoryMeta> = {
   all: {
     title: 'Accessories Collection',
-    subtitle: 'AFANDI ACCESSORIES ARCHIVE',
-    description: 'Form, function, and enduring materials converge across our carry backpacks, durable webbing belts, full-grain leather wallets, and solid bronze everyday hardware.',
+    subtitle: 'Carry & Leather Goods Division',
+    description:
+      'Form, utility, and natural patina unite across our carry backpacks, woven belts, full-grain leather wallets, and solid bronze hardware.',
     image: '/images/accessories/banner.jpg',
     imageAlt: 'Afandi International Accessories Showcase',
-    badges: ['FULL-GRAIN LEATHERS', 'SOLID BRASS HARDWARE', 'LIFETIME CRAFTSMANSHIP']
+    highlights: ['Full-Grain Leathers', 'Solid Brass Hardware', 'Lifetime Craftsmanship'],
   },
   wallets: {
     title: 'Wallets & Leather Goods',
-    subtitle: 'HANDCRAFTED LEATHER EDC',
-    description: 'Handcrafted full-grain Italian leather folios, RFID-shielded bifold wallets, and pocket pouches designed for refined everyday organization and natural patina.',
+    subtitle: 'Handcrafted Leather',
+    description:
+      'Vegetable-tanned Italian leather folios, RFID-shielded bifold wallets, and tablet sleeves shaped for daily organization and enduring patina.',
     image: '/images/accessories/edc_wallet.jpg',
     imageAlt: 'Afandi International Leather EDC Wallets',
-    badges: ['ITALIAN VEGETABLE-TANNED COWHIDE', 'RFID SHIELDED PROTECTION', 'HAND-BURNISHED EDGES']
+    highlights: ['Vegetable-Tanned Cowhide', 'RFID Shielded Core', 'Hand-Burnished Edges'],
   },
   bags: {
     title: 'Backpacks & Carry Bags',
-    subtitle: 'WEEKENDER & COMMUTER BAGS',
-    description: 'Clean commuter rolltops, travel weekenders, and heavy-duty gear bags crafted for moisture resistance, balanced ergonomics, and everyday reliability.',
+    subtitle: 'Weekender & Commuter Bags',
+    description:
+      'Structured commuter rolltops, travel weekenders, and everyday carry packs built for weather resistance and balanced weight distribution.',
     image: '/images/accessories/backpack.jpg',
     imageAlt: 'Afandi International Carry Backpacks',
-    badges: ['WEATHER-RESISTANT CANVAS', 'DURABLE YKK® ZIPPERS', 'PADDED ERGONOMIC HARNESS']
+    highlights: ['Weather-Resistant Canvas', 'YKK® Zippers', 'Ergonomic Harness'],
   },
   belts: {
     title: 'Belts & Heavy Webbing',
-    subtitle: 'DURABLE UTILITY BELTS',
-    description: 'High-tensile nylon webbing belts with quick-release forged alloy buckles and vegetable-tanned harness leather utility belts.',
+    subtitle: 'Utility Belts',
+    description:
+      'High-tensile woven webbing belts paired with forged quick-release alloy buckles and full-grain leather finishing.',
     image: '/images/accessories/belts_header.jpg',
     imageAlt: 'Afandi International Belts & Webbing',
-    badges: ['QUICK-RELEASE FORGED BUCKLE', 'HIGH-TENSILE DURABLE WEBBING', 'REINFORCED BOX-STITCHED SEAMS']
+    highlights: ['Forged Quick-Release Buckle', 'High-Tensile Webbing', 'Box-Stitched Seams'],
   },
   hardware: {
     title: 'Bronze Hardware & Clips',
-    subtitle: 'SOLID BRASS & BRONZE',
-    description: 'Precision-milled brass and solid bronze key clips, carabiners, heavy-duty trigger snaps, and split rings designed for lifetime gear retention.',
+    subtitle: 'Solid Brass & Bronze',
+    description:
+      'Precision-machined marine bronze and solid brass key clips, spring carabiners, and heavy-duty split rings built for everyday carry.',
     image: '/images/accessories/hardware_header.jpg',
     imageAlt: 'Afandi International Solid Bronze Hardware',
-    badges: ['SOLID FORGED BRONZE & BRASS', 'NATURAL AGING PATINA', 'HEAVY LOAD-BEARING GATES']
-  }
+    highlights: ['Solid Marine Bronze', 'Natural Aging Patina', 'Stainless Steel Gates'],
+  },
 };
 
 export const AccessoriesPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const subParam = searchParams.get('sub') || 'all';
-
   const [activeSubCategory, setActiveSubCategory] = useState<string>(subParam);
 
   const currentMeta = accessoriesCategoryMeta[activeSubCategory] || accessoriesCategoryMeta.all;
 
-  // SEO configuration with BreadcrumbList Schema.org data
   useDocumentSEO({
     title: `${currentMeta.title} | AFANDI INTERNATIONAL`,
     description: currentMeta.description,
-    canonicalPath: activeSubCategory === 'all' ? '/accessories' : `/accessories?sub=${activeSubCategory}`,
+    canonicalPath:
+      activeSubCategory === 'all' ? '/accessories' : `/accessories?sub=${activeSubCategory}`,
     image: currentMeta.image,
     schema: [
       {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Portal', item: 'https://afandi-int.com/' },
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Portal",
-            "item": "https://afandi-int.com/"
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Accessories',
+            item: 'https://afandi-int.com/accessories',
           },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Accessories",
-            "item": "https://afandi-int.com/accessories"
-          },
-          ...(activeSubCategory !== 'all' ? [{
-            "@type": "ListItem",
-            "position": 3,
-            "name": currentMeta.title,
-            "item": `https://afandi-int.com/accessories?sub=${activeSubCategory}`
-          }] : [])
-        ]
-      }
-    ]
+          ...(activeSubCategory !== 'all'
+            ? [
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: currentMeta.title,
+                  item: `https://afandi-int.com/accessories?sub=${activeSubCategory}`,
+                },
+              ]
+            : []),
+        ],
+      },
+    ],
   });
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activeSubCategory]);
 
-  // Synchronize state when URL query param changes
   useEffect(() => {
-    const currentSub = searchParams.get('sub') || 'all';
-    setActiveSubCategory(currentSub);
+    setActiveSubCategory(searchParams.get('sub') || 'all');
   }, [searchParams]);
 
-  // Eagerly pre-cache category images for instantaneous, load-free switching
   useEffect(() => {
     Object.values(accessoriesCategoryMeta).forEach((meta) => {
       const img = new Image();
@@ -153,67 +142,75 @@ export const AccessoriesPage: React.FC = () => {
     }
   };
 
-  // Subcategory tabs with counts
   const subCategories = [
-    { id: 'all', label: 'All Accessories', icon: SlidersHorizontal, count: accessoriesProducts.length },
-    { id: 'wallets', label: 'Wallets & Pouches', icon: Briefcase, count: accessoriesProducts.filter(p => p.subCategory === 'wallets').length, featured: true },
-    { id: 'bags', label: 'Bags & Backpacks', icon: Compass, count: accessoriesProducts.filter(p => p.subCategory === 'bags').length },
-    { id: 'belts', label: 'Belts & Webbing', icon: Layers, count: accessoriesProducts.filter(p => p.subCategory === 'belts').length },
-    { id: 'hardware', label: 'Hardware & Clips', icon: Key, count: accessoriesProducts.filter(p => p.subCategory === 'hardware').length },
+    { id: 'all', label: 'All Accessories', count: accessoriesProducts.length },
+    {
+      id: 'wallets',
+      label: 'Wallets & Pouches',
+      count: accessoriesProducts.filter((p) => p.subCategory === 'wallets').length,
+    },
+    {
+      id: 'bags',
+      label: 'Bags & Backpacks',
+      count: accessoriesProducts.filter((p) => p.subCategory === 'bags').length,
+    },
+    {
+      id: 'belts',
+      label: 'Belts & Webbing',
+      count: accessoriesProducts.filter((p) => p.subCategory === 'belts').length,
+    },
+    {
+      id: 'hardware',
+      label: 'Hardware & Clips',
+      count: accessoriesProducts.filter((p) => p.subCategory === 'hardware').length,
+    },
   ];
 
   const availableSizes = useMemo(() => {
     const sizeSet = new Set<string>();
-    const sourceProducts = activeSubCategory === 'all' 
-      ? accessoriesProducts 
-      : accessoriesProducts.filter(p => p.subCategory === activeSubCategory);
-    sourceProducts.forEach((p) => p.sizes.forEach((s) => sizeSet.add(s)));
+    const source =
+      activeSubCategory === 'all'
+        ? accessoriesProducts
+        : accessoriesProducts.filter((p) => p.subCategory === activeSubCategory);
+    source.forEach((p) => p.sizes.forEach((s) => sizeSet.add(s)));
     return Array.from(sizeSet);
   }, [activeSubCategory]);
 
   const availableColors = useMemo(() => {
     const colorSet = new Set<string>();
-    const sourceProducts = activeSubCategory === 'all' 
-      ? accessoriesProducts 
-      : accessoriesProducts.filter(p => p.subCategory === activeSubCategory);
-    sourceProducts.forEach((p) => p.colors.forEach((c) => colorSet.add(c)));
+    const source =
+      activeSubCategory === 'all'
+        ? accessoriesProducts
+        : accessoriesProducts.filter((p) => p.subCategory === activeSubCategory);
+    source.forEach((p) => p.colors.forEach((c) => colorSet.add(c)));
     return Array.from(colorSet);
   }, [activeSubCategory]);
 
   const filteredProducts = useMemo(() => {
-    return accessoriesProducts.filter((p) => {
-      // Subcategory match
-      if (activeSubCategory !== 'all' && p.subCategory !== activeSubCategory) {
-        return false;
-      }
+    return accessoriesProducts
+      .filter((p) => {
+        if (activeSubCategory !== 'all' && p.subCategory !== activeSubCategory) return false;
 
-      // Search match
-      if (
-        filters.searchQuery &&
-        !p.name.toLowerCase().includes(filters.searchQuery.toLowerCase()) &&
-        !p.productCode.toLowerCase().includes(filters.searchQuery.toLowerCase()) &&
-        !p.shortDescription.toLowerCase().includes(filters.searchQuery.toLowerCase())
-      ) {
-        return false;
-      }
+        if (
+          filters.searchQuery &&
+          !p.name.toLowerCase().includes(filters.searchQuery.toLowerCase()) &&
+          !p.productCode.toLowerCase().includes(filters.searchQuery.toLowerCase()) &&
+          !p.shortDescription.toLowerCase().includes(filters.searchQuery.toLowerCase())
+        ) {
+          return false;
+        }
 
-      // Size match
-      if (filters.selectedSize && !p.sizes.includes(filters.selectedSize)) {
-        return false;
-      }
+        if (filters.selectedSize && !p.sizes.includes(filters.selectedSize)) return false;
+        if (filters.selectedColor && !p.colors.includes(filters.selectedColor)) return false;
 
-      // Color match
-      if (filters.selectedColor && !p.colors.includes(filters.selectedColor)) {
-        return false;
-      }
-
-      return true;
-    }).sort((a, b) => {
-      if (filters.sortBy === 'name-asc') return a.name.localeCompare(b.name);
-      if (filters.sortBy === 'name-desc') return b.name.localeCompare(a.name);
-      if (filters.sortBy === 'code') return a.productCode.localeCompare(b.productCode);
-      return 0;
-    });
+        return true;
+      })
+      .sort((a, b) => {
+        if (filters.sortBy === 'name-asc') return a.name.localeCompare(b.name);
+        if (filters.sortBy === 'name-desc') return b.name.localeCompare(a.name);
+        if (filters.sortBy === 'code') return a.productCode.localeCompare(b.productCode);
+        return 0;
+      });
   }, [filters, activeSubCategory]);
 
   const paginatedProducts = useMemo(() => {
@@ -226,23 +223,21 @@ export const AccessoriesPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-28 pb-20 min-h-screen bg-[#12100E] text-[#FAF6F0]">
+    <div className="pt-24 sm:pt-28 pb-20 min-h-screen bg-[#12100E] text-[#FAF6F0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        
-        {/* Breadcrumb Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono uppercase tracking-wider text-[#A89E90] border-b border-[#2D2720] pb-4">
+        {/* Clean Breadcrumb Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-sans text-[#9E9486] border-b border-[#28231D] pb-4">
           <div className="flex items-center gap-2">
-            <Link to="/" className="inline-flex items-center gap-1 text-[#FDAA27] hover:underline font-bold">
-              <Home className="w-3.5 h-3.5" />
-              <span>MAIN PORTAL</span>
+            <Link to="/" className="text-[#D6CEC2] hover:text-[#FDAA27] transition-colors">
+              Portal
             </Link>
-            <span>/</span>
-            <span className="text-[#FAF6F0] font-bold">ACCESSORIES WINDOW</span>
+            <span aria-hidden="true">/</span>
+            <span className="text-[#FAF6F0] font-medium">Accessories</span>
             {activeSubCategory !== 'all' && (
               <>
-                <span>/</span>
-                <span className="text-[#FDAA27] font-bold">
-                  {subCategories.find(s => s.id === activeSubCategory)?.label}
+                <span aria-hidden="true">/</span>
+                <span className="text-[#FDAA27] font-medium">
+                  {subCategories.find((s) => s.id === activeSubCategory)?.label}
                 </span>
               </>
             )}
@@ -250,23 +245,22 @@ export const AccessoriesPage: React.FC = () => {
 
           <Link
             to="/gearwear"
-            className="inline-flex items-center gap-1.5 text-[#FAF6F0] hover:text-[#FDAA27] font-bold transition-colors"
+            className="inline-flex items-center gap-1.5 text-[#D6CEC2] hover:text-[#FDAA27] font-medium transition-colors w-fit"
           >
-            <span>SWITCH TO GEARWEAR WINDOW</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#FDAA27]" />
+            <span>Explore Gearwear</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* Division Header Banner with Dynamic Subcategory Product Background */}
-        <div className="relative overflow-hidden rounded-xs border border-[#2D2720] shadow-2xl min-h-[340px] sm:min-h-[380px] flex items-center bg-[#1A1612]">
-          {/* Dynamic Background Image with AnimatePresence Crossfade */}
+        {/* Division Header with Dynamic Subcategory Product Image */}
+        <section className="relative overflow-hidden border border-[#28231D] min-h-[300px] sm:min-h-[350px] flex items-end bg-[#181512]">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentMeta.image}
-              initial={{ opacity: 0, scale: 1.04 }}
+              initial={{ opacity: 0, scale: 1.03 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.45, ease: 'easeOut' }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="absolute inset-0 z-0"
             >
               <img
@@ -275,85 +269,68 @@ export const AccessoriesPage: React.FC = () => {
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-center opacity-85"
               />
-              {/* Luxury Obsidian Gradient Overlays for Maximum Contrast & Text Legibility */}
-              <div className="absolute inset-0 bg-[#12100E]/75" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#12100E] via-[#12100E]/90 to-[#12100E]/45 sm:w-4/5" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#12100E] via-transparent to-[#12100E]/50" />
-              <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(ellipse_at_top_right,rgba(253,170,39,0.22),transparent_70%)] pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#12100E] via-[#12100E]/82 to-[#12100E]/25" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#12100E]/90 via-transparent to-[#12100E]/30" />
             </motion.div>
           </AnimatePresence>
 
-          {/* Header Content */}
-          <div className="relative z-10 w-full p-8 sm:p-12 lg:p-14 max-w-3xl space-y-4">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#FDAA27] text-[#12100E] font-sans text-xs font-bold uppercase tracking-wider rounded-xs shadow-md">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>{currentMeta.subtitle}</span>
-              </div>
-            </div>
+          <div className="relative z-10 w-full p-7 sm:p-11 lg:p-14 max-w-2xl space-y-4">
+            <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#FDAA27]">
+              {currentMeta.subtitle}
+            </p>
 
-            <h1 className="font-serif font-bold text-3xl sm:text-5xl lg:text-6xl text-[#FAF6F0] leading-tight tracking-tight">
+            <h1 className="font-serif font-semibold text-4xl sm:text-5xl lg:text-[54px] text-[#FAF6F0] leading-[1.08]">
               {currentMeta.title}
             </h1>
 
-            <p className="font-sans text-base sm:text-lg text-[#D8CFBF] leading-relaxed font-normal">
+            <p className="font-sans text-sm sm:text-base text-[#D6CEC2] leading-relaxed max-w-xl">
               {currentMeta.description}
             </p>
 
-            {/* Subcategory Technical Badges */}
-            <div className="pt-2 flex flex-wrap gap-2.5 text-xs font-mono text-[#FDAA27]">
-              {currentMeta.badges.map((badge, idx) => (
-                <div key={idx} className="flex items-center gap-1.5 bg-[#12100E]/90 backdrop-blur-sm px-3 py-1.5 rounded-xs border border-[#2D2720]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FDAA27]" />
-                  <span>{badge}</span>
-                </div>
+            <div className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-sans text-[#9E9486]">
+              {currentMeta.highlights.map((item, idx) => (
+                <React.Fragment key={item}>
+                  {idx > 0 && <span aria-hidden="true">·</span>}
+                  <span>{item}</span>
+                </React.Fragment>
               ))}
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Interactive Subcategory Window Navigator Bar */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#A89E90]">
-            <span>FILTER BY SUBCATEGORY WINDOW:</span>
-            <span className="text-[#FDAA27] font-bold">1-CLICK INSTANT FILTER</span>
-          </div>
-
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-            {subCategories.map((sub) => {
-              const Icon = sub.icon;
-              const isActive = activeSubCategory === sub.id;
-
-              return (
-                <button
-                  key={sub.id}
-                  onClick={() => handleSubCategorySelect(sub.id)}
-                  className={`inline-flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-xs font-sans text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all cursor-pointer border ${
-                    isActive
-                      ? 'bg-[#FDAA27] text-[#12100E] border-[#FDAA27] shadow-lg font-bold'
-                      : sub.featured
-                      ? 'bg-[#1A1612] text-[#FAF6F0] border-[#FDAA27]/60 hover:bg-[#FDAA27]/10'
-                      : 'bg-[#1A1612] text-[#A89E90] border-[#2D2720] hover:border-[#FDAA27] hover:text-[#FAF6F0]'
+        {/* Subcategory Navigation Strip */}
+        <div
+          role="tablist"
+          aria-label="Accessories Categories"
+          className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none"
+        >
+          {subCategories.map((sub) => {
+            const isActive = activeSubCategory === sub.id;
+            return (
+              <button
+                key={sub.id}
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleSubCategorySelect(sub.id)}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-sans font-medium whitespace-nowrap shrink-0 border transition-colors duration-200 cursor-pointer ${
+                  isActive
+                    ? 'bg-[#FDAA27] text-[#12100E] border-[#FDAA27] font-semibold'
+                    : 'bg-[#181512] text-[#D6CEC2] border-[#28231D] hover:border-[#FDAA27]/60 hover:text-[#FAF6F0]'
+                }`}
+              >
+                <span>{sub.label}</span>
+                <span
+                  className={`font-mono text-xs tabular-nums ${
+                    isActive ? 'text-[#12100E]/75' : 'text-[#9E9486]'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-[#12100E]' : sub.featured ? 'text-[#FDAA27]' : 'text-[#A89E90]'}`} />
-                  <span>{sub.label}</span>
-                  {sub.featured && !isActive && (
-                    <span className="text-[10px] bg-[#FDAA27]/20 text-[#FDAA27] px-1.5 py-0.5 rounded-xs font-mono font-bold">
-                      FEATURED
-                    </span>
-                  )}
-                  <span className={`px-2 py-0.5 rounded-full text-xs font-mono ${
-                    isActive ? 'bg-[#12100E] text-[#FDAA27]' : 'bg-[#12100E] text-[#A89E90]'
-                  }`}>
-                    {sub.count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                  ({sub.count})
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Search & Filter Toolbar */}
@@ -373,25 +350,28 @@ export const AccessoriesPage: React.FC = () => {
             ))}
           </div>
         ) : (
-          /* Empty Search State */
-          <div className="bg-[#1A1612] rounded-xs p-12 text-center border border-[#2D2720] max-w-lg mx-auto space-y-4 my-12 font-sans">
-            <PackageSearch className="w-12 h-12 text-[#FDAA27] mx-auto" />
-            <h3 className="font-serif font-bold text-2xl text-[#FAF6F0]">No Products Match Filters</h3>
-            <p className="text-sm text-[#A89E90]">
-              No items in this subcategory matched your query. Try resetting filters or choosing &quot;All Accessories&quot;.
+          <div className="bg-[#181512] p-12 text-center border border-[#28231D] max-w-md mx-auto space-y-4 my-12 font-sans">
+            <PackageSearch className="w-10 h-10 text-[#FDAA27] mx-auto" />
+            <h3 className="font-serif font-semibold text-2xl text-[#FAF6F0]">
+              No matching products
+            </h3>
+            <p className="text-sm text-[#9E9486]">
+              Try adjusting your active search or filter criteria, or view the full division catalogue.
             </p>
-            <div className="flex justify-center gap-3">
+            <div className="flex justify-center gap-3 pt-2">
               <button
-                onClick={() => handleFilterChange({ searchQuery: '', selectedSize: '', selectedColor: '' })}
-                className="px-5 py-2.5 bg-[#FDAA27] text-[#12100E] text-xs font-bold uppercase tracking-widest rounded-xs hover:bg-[#D98A10] cursor-pointer"
+                onClick={() =>
+                  handleFilterChange({ searchQuery: '', selectedSize: '', selectedColor: '' })
+                }
+                className="px-5 py-2.5 bg-[#FDAA27] text-[#12100E] text-xs font-semibold uppercase tracking-wider hover:bg-[#E5971C] transition-colors cursor-pointer"
               >
-                Reset Search
+                Reset Filters
               </button>
               <button
                 onClick={() => handleSubCategorySelect('all')}
-                className="px-5 py-2.5 bg-[#221D18] text-[#FAF6F0] text-xs font-bold uppercase tracking-widest rounded-xs hover:bg-[#2D2720] cursor-pointer border border-[#2D2720]"
+                className="px-5 py-2.5 bg-[#12100E] text-[#FAF6F0] text-xs font-semibold uppercase tracking-wider border border-[#28231D] hover:border-[#FDAA27] transition-colors cursor-pointer"
               >
-                Show All Accessories
+                All Accessories
               </button>
             </div>
           </div>
@@ -399,16 +379,15 @@ export const AccessoriesPage: React.FC = () => {
 
         {/* Load More Pagination */}
         {filteredProducts.length > paginatedProducts.length && (
-          <div className="mt-12 text-center">
+          <div className="pt-6 text-center">
             <button
               onClick={() => setPage((p) => p + 1)}
-              className="px-8 py-4 bg-[#1A1612] border border-[#2D2720] hover:border-[#FDAA27] text-[#FAF6F0] text-sm font-sans font-bold uppercase tracking-widest rounded-xs shadow-md transition-all cursor-pointer"
+              className="px-7 py-3 bg-[#181512] border border-[#28231D] hover:border-[#FDAA27] text-[#FAF6F0] text-xs font-sans font-semibold uppercase tracking-wider transition-colors cursor-pointer tabular-nums"
             >
-              Load More Products ({filteredProducts.length - paginatedProducts.length} remaining)
+              Load More ({filteredProducts.length - paginatedProducts.length} remaining)
             </button>
           </div>
         )}
-
       </div>
     </div>
   );

@@ -10,57 +10,45 @@ interface ProductCardProps {
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   return (
-    <div className="group bg-[#1A1612] rounded-xs border border-[#2D2720] overflow-hidden hover:border-[#FDAA27] transition-all duration-300 flex flex-col h-full shadow-lg hover:shadow-2xl">
-      
-      {/* Large Product Photography */}
-      <div className="relative overflow-hidden bg-[#0E0C0A] aspect-4/3 border-b border-[#2D2720]">
+    <Link
+      to={`/products/${product.slug}`}
+      className="group flex flex-col h-full bg-[#181512] border border-[#28231D] hover:border-[#FDAA27]/70 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FDAA27]"
+    >
+      {/* Product Photography Stage */}
+      <div className="relative overflow-hidden bg-[#0E0C0A] aspect-4/3 border-b border-[#28231D]">
         <ImageFallback
           src={product.coverImage}
           alt={product.name}
           aspectRatio="aspect-4/3"
-          className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"
+          className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
         />
-
-        <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 flex-wrap">
-          <span className="px-3 py-1 bg-[#12100E]/90 backdrop-blur-md border border-[#2D2720] font-sans text-xs font-bold text-[#FDAA27] uppercase tracking-wider rounded-xs">
-            {product.category}
-          </span>
-          {product.subCategoryTitle && (
-            <span className="px-2.5 py-1 bg-[#FDAA27] text-[#12100E] font-sans text-[11px] font-bold uppercase tracking-wider rounded-xs shadow-sm">
-              {product.subCategoryTitle}
-            </span>
-          )}
-        </div>
       </div>
 
-      {/* Card Content */}
-      <div className="p-6 flex flex-col flex-grow justify-between space-y-4">
+      {/* Editorial Product Typography */}
+      <div className="p-5 flex flex-col flex-grow justify-between gap-5">
         <div className="space-y-2">
-          <h3 className="font-serif font-bold text-2xl text-[#FAF6F0] group-hover:text-[#FDAA27] transition-colors leading-tight">
+          {/* Unboxed Metadata Kicker */}
+          <div className="flex items-center justify-between gap-2 text-xs text-[#9E9486] font-sans">
+            <span className="truncate">{product.subCategoryTitle || product.category}</span>
+            <span className="font-mono tabular-nums text-[11px] shrink-0 text-[#D6CEC2]">
+              {product.productCode}
+            </span>
+          </div>
+
+          <h3 className="font-serif font-semibold text-xl sm:text-[22px] text-[#FAF6F0] group-hover:text-[#FDAA27] transition-colors duration-200 leading-snug">
             {product.name}
           </h3>
 
-          <p className="font-sans text-sm sm:text-base text-[#A89E90] leading-relaxed line-clamp-2 font-normal">
+          <p className="font-sans text-sm text-[#9E9486] leading-relaxed line-clamp-2">
             {product.shortDescription}
           </p>
         </div>
 
-        <div className="pt-3 border-t border-[#2D2720] flex items-center justify-between">
-          <span className="font-mono text-xs font-semibold text-[#786E61]">
-            {product.productCode}
-          </span>
-
-          <Link
-            to={`/products/${product.slug}`}
-            className="inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FDAA27] hover:text-[#FFE099] transition-colors group/link"
-          >
-            <span>SPEC DETAILS</span>
-            <ArrowUpRight className="w-4 h-4 text-[#FDAA27] transform group-link:translate-x-0.5 group-link:-translate-y-0.5 transition-transform" />
-          </Link>
+        <div className="pt-3.5 border-t border-[#28231D] flex items-center justify-between text-xs font-sans font-semibold tracking-wider uppercase text-[#D6CEC2] group-hover:text-[#FDAA27] transition-colors duration-200">
+          <span>View Specifications</span>
+          <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
-
       </div>
-
-    </div>
+    </Link>
   );
 };

@@ -6,18 +6,7 @@ import { ProductCard } from '../components/products/ProductCard';
 import { ProductFilterSearch } from '../components/products/ProductFilterSearch';
 import { ProductFilterState } from '../types/product';
 import { useDocumentSEO } from '../hooks/useDocumentSEO';
-import { 
-  ShieldCheck, 
-  PackageSearch, 
-  ArrowRight, 
-  Sparkles, 
-  Compass, 
-  Layers, 
-  Pocket,
-  CheckCircle2,
-  SlidersHorizontal,
-  Home
-} from 'lucide-react';
+import { PackageSearch, ArrowRight } from 'lucide-react';
 
 interface SubCategoryMeta {
   title: string;
@@ -25,61 +14,64 @@ interface SubCategoryMeta {
   description: string;
   image: string;
   imageAlt: string;
-  badges: string[];
+  highlights: string[];
 }
 
 const gearwearCategoryMeta: Record<string, SubCategoryMeta> = {
   all: {
     title: 'Gearwear Collection',
-    subtitle: 'AFANDI APPAREL ARCHIVE',
-    description: 'Crafted with premium materials, ergonomic patterning, and durable construction. Explore our full range of workwear gloves, outerwear shells, and utility garments below.',
+    subtitle: 'Apparel & Handwear Division',
+    description:
+      'Crafted with select leathers, weatherproof shells, and durable seams. Browse workwear gloves, field jackets, trousers, and insulated mid-layers.',
     image: '/images/gearwear/banner.jpg',
     imageAlt: 'Afandi International Gearwear Showcase',
-    badges: ['GENUINE COWHIDE LEATHERS', 'REINFORCED DOUBLE SEAMS', 'ISO 9001 CERTIFIED PRODUCTION']
+    highlights: ['Genuine Cowhide Leathers', 'Reinforced Double Seams', 'ISO 9001 Production'],
   },
   gloves: {
     title: 'Gloves & Handwear',
-    subtitle: 'HANDWEAR CRAFTSMANSHIP',
-    description: 'Specialized industrial, craftsman, and motorcycle riding gloves. Handcrafted with top-grain cowhide leather, protective impact padding, and reinforced grip palms.',
+    subtitle: 'Handwear Craftsmanship',
+    description:
+      'Specialized industrial, craftsman, and riding gloves made with top-grain cowhide leather, protective knuckle construction, and reinforced palms.',
     image: '/images/gearwear/tactical_gloves.jpg',
     imageAlt: 'Afandi International Handwear & Gloves',
-    badges: ['A-GRADE COWHIDE LEATHER', 'IMPACT KNUCKLE DEFENSE', 'FLEXIBLE COMFORT GRIP']
+    highlights: ['A-Grade Cowhide Leather', 'Impact Knuckle Defense', 'Articulated Grip'],
   },
   jackets: {
     title: 'Jackets & Outerwear',
-    subtitle: 'WEATHERPROOF SHELLS',
-    description: 'All-weather field jackets, storm parkas, and durable utility coats designed with water-resistant exterior coatings and breathable thermal linings.',
+    subtitle: 'Weatherproof Shells',
+    description:
+      'All-weather field jackets and storm shells engineered with water-resistant exterior membranes, sealed closures, and breathable comfort.',
     image: '/images/gearwear/jacket.jpg',
     imageAlt: 'Afandi International Jackets & Outerwear',
-    badges: ['WATER-REPELLENT SHELL', 'THERMAL INSULATION', 'HEAVY-DUTY YKK® HARDWARE']
+    highlights: ['Water-Repellent Shell', 'Thermal Insulation', 'Heavy-Duty YKK® Hardware'],
   },
   pants: {
     title: 'Trousers & Workwear',
-    subtitle: 'ERGONOMIC WORKWEAR',
-    description: 'Heavy-duty cotton canvas and ripstop work trousers tailored for unrestricted comfort, reinforced pocket strain points, and long-term durability.',
+    subtitle: 'Ergonomic Workwear',
+    description:
+      'Heavy-duty cotton canvas and stretch-twill trousers tailored for unrestricted movement, reinforced strain points, and lasting utility.',
     image: '/images/gearwear/pants.jpg',
     imageAlt: 'Afandi International Workwear Trousers',
-    badges: ['DURABLE COTTON RIPSTOP', 'REINFORCED KNEE PANELS', 'MULTI-PURPOSE UTILITY POCKETS']
+    highlights: ['Durable Cotton Ripstop', 'Reinforced Knee Panels', 'Concealed Utility Pockets'],
   },
   vests: {
     title: 'Vests & Mid-Layers',
-    subtitle: 'ALL-SEASON LAYERING',
-    description: 'Lightweight insulated gilets and multi-pocket utility vests engineered for comfortable daily layering and reliable all-weather warmth.',
+    subtitle: 'All-Season Layering',
+    description:
+      'Lightweight insulated gilets and multi-pocket vests designed for balanced core warmth and effortless everyday layering.',
     image: '/images/gearwear/vest_header.jpg',
     imageAlt: 'Afandi International Thermal Vests',
-    badges: ['LIGHTWEIGHT THERMAL WARMTH', 'WATER-RESISTANT FINISH', 'DURABLE ZIPPER HARDWARE']
-  }
+    highlights: ['Lightweight Thermal Core', 'Water-Resistant Finish', 'Durable Hardware'],
+  },
 };
 
 export const GearwearPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const subParam = searchParams.get('sub') || 'all';
-
   const [activeSubCategory, setActiveSubCategory] = useState<string>(subParam);
 
   const currentMeta = gearwearCategoryMeta[activeSubCategory] || gearwearCategoryMeta.all;
 
-  // SEO configuration with BreadcrumbList Schema.org data
   useDocumentSEO({
     title: `${currentMeta.title} | AFANDI INTERNATIONAL`,
     description: currentMeta.description,
@@ -87,43 +79,34 @@ export const GearwearPage: React.FC = () => {
     image: currentMeta.image,
     schema: [
       {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Portal",
-            "item": "https://afandi-int.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Gearwear",
-            "item": "https://afandi-int.com/gearwear"
-          },
-          ...(activeSubCategory !== 'all' ? [{
-            "@type": "ListItem",
-            "position": 3,
-            "name": currentMeta.title,
-            "item": `https://afandi-int.com/gearwear?sub=${activeSubCategory}`
-          }] : [])
-        ]
-      }
-    ]
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Portal', item: 'https://afandi-int.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Gearwear', item: 'https://afandi-int.com/gearwear' },
+          ...(activeSubCategory !== 'all'
+            ? [
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: currentMeta.title,
+                  item: `https://afandi-int.com/gearwear?sub=${activeSubCategory}`,
+                },
+              ]
+            : []),
+        ],
+      },
+    ],
   });
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activeSubCategory]);
 
-  // Synchronize state when URL query param changes
   useEffect(() => {
-    const currentSub = searchParams.get('sub') || 'all';
-    setActiveSubCategory(currentSub);
+    setActiveSubCategory(searchParams.get('sub') || 'all');
   }, [searchParams]);
 
-  // Eagerly pre-cache category images for instantaneous, load-free switching
   useEffect(() => {
     Object.values(gearwearCategoryMeta).forEach((meta) => {
       const img = new Image();
@@ -153,67 +136,59 @@ export const GearwearPage: React.FC = () => {
     }
   };
 
-  // Subcategory tabs with counts
   const subCategories = [
-    { id: 'all', label: 'All Gearwear', icon: SlidersHorizontal, count: gearwearProducts.length },
-    { id: 'gloves', label: 'Gloves & Handwear', icon: ShieldCheck, count: gearwearProducts.filter(p => p.subCategory === 'gloves').length, featured: true },
-    { id: 'jackets', label: 'Jackets & Outerwear', icon: Compass, count: gearwearProducts.filter(p => p.subCategory === 'jackets').length },
-    { id: 'pants', label: 'Trousers & Workwear', icon: Layers, count: gearwearProducts.filter(p => p.subCategory === 'pants').length },
-    { id: 'vests', label: 'Vests & Mid-Layers', icon: Pocket, count: gearwearProducts.filter(p => p.subCategory === 'vests').length },
+    { id: 'all', label: 'All Gearwear', count: gearwearProducts.length },
+    { id: 'gloves', label: 'Gloves & Handwear', count: gearwearProducts.filter((p) => p.subCategory === 'gloves').length },
+    { id: 'jackets', label: 'Jackets & Outerwear', count: gearwearProducts.filter((p) => p.subCategory === 'jackets').length },
+    { id: 'pants', label: 'Trousers & Workwear', count: gearwearProducts.filter((p) => p.subCategory === 'pants').length },
+    { id: 'vests', label: 'Vests & Mid-Layers', count: gearwearProducts.filter((p) => p.subCategory === 'vests').length },
   ];
 
   const availableSizes = useMemo(() => {
     const sizeSet = new Set<string>();
-    const sourceProducts = activeSubCategory === 'all' 
-      ? gearwearProducts 
-      : gearwearProducts.filter(p => p.subCategory === activeSubCategory);
-    sourceProducts.forEach((p) => p.sizes.forEach((s) => sizeSet.add(s)));
+    const source =
+      activeSubCategory === 'all'
+        ? gearwearProducts
+        : gearwearProducts.filter((p) => p.subCategory === activeSubCategory);
+    source.forEach((p) => p.sizes.forEach((s) => sizeSet.add(s)));
     return Array.from(sizeSet);
   }, [activeSubCategory]);
 
   const availableColors = useMemo(() => {
     const colorSet = new Set<string>();
-    const sourceProducts = activeSubCategory === 'all' 
-      ? gearwearProducts 
-      : gearwearProducts.filter(p => p.subCategory === activeSubCategory);
-    sourceProducts.forEach((p) => p.colors.forEach((c) => colorSet.add(c)));
+    const source =
+      activeSubCategory === 'all'
+        ? gearwearProducts
+        : gearwearProducts.filter((p) => p.subCategory === activeSubCategory);
+    source.forEach((p) => p.colors.forEach((c) => colorSet.add(c)));
     return Array.from(colorSet);
   }, [activeSubCategory]);
 
   const filteredProducts = useMemo(() => {
-    return gearwearProducts.filter((p) => {
-      // Subcategory match
-      if (activeSubCategory !== 'all' && p.subCategory !== activeSubCategory) {
-        return false;
-      }
+    return gearwearProducts
+      .filter((p) => {
+        if (activeSubCategory !== 'all' && p.subCategory !== activeSubCategory) return false;
 
-      // Search match
-      if (
-        filters.searchQuery &&
-        !p.name.toLowerCase().includes(filters.searchQuery.toLowerCase()) &&
-        !p.productCode.toLowerCase().includes(filters.searchQuery.toLowerCase()) &&
-        !p.shortDescription.toLowerCase().includes(filters.searchQuery.toLowerCase())
-      ) {
-        return false;
-      }
+        if (
+          filters.searchQuery &&
+          !p.name.toLowerCase().includes(filters.searchQuery.toLowerCase()) &&
+          !p.productCode.toLowerCase().includes(filters.searchQuery.toLowerCase()) &&
+          !p.shortDescription.toLowerCase().includes(filters.searchQuery.toLowerCase())
+        ) {
+          return false;
+        }
 
-      // Size match
-      if (filters.selectedSize && !p.sizes.includes(filters.selectedSize)) {
-        return false;
-      }
+        if (filters.selectedSize && !p.sizes.includes(filters.selectedSize)) return false;
+        if (filters.selectedColor && !p.colors.includes(filters.selectedColor)) return false;
 
-      // Color match
-      if (filters.selectedColor && !p.colors.includes(filters.selectedColor)) {
-        return false;
-      }
-
-      return true;
-    }).sort((a, b) => {
-      if (filters.sortBy === 'name-asc') return a.name.localeCompare(b.name);
-      if (filters.sortBy === 'name-desc') return b.name.localeCompare(a.name);
-      if (filters.sortBy === 'code') return a.productCode.localeCompare(b.productCode);
-      return 0;
-    });
+        return true;
+      })
+      .sort((a, b) => {
+        if (filters.sortBy === 'name-asc') return a.name.localeCompare(b.name);
+        if (filters.sortBy === 'name-desc') return b.name.localeCompare(a.name);
+        if (filters.sortBy === 'code') return a.productCode.localeCompare(b.productCode);
+        return 0;
+      });
   }, [filters, activeSubCategory]);
 
   const paginatedProducts = useMemo(() => {
@@ -226,23 +201,21 @@ export const GearwearPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-28 pb-20 min-h-screen bg-[#12100E] text-[#FAF6F0]">
+    <div className="pt-24 sm:pt-28 pb-20 min-h-screen bg-[#12100E] text-[#FAF6F0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        
-        {/* Breadcrumb Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono uppercase tracking-wider text-[#A89E90] border-b border-[#2D2720] pb-4">
+        {/* Clean Breadcrumb Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-sans text-[#9E9486] border-b border-[#28231D] pb-4">
           <div className="flex items-center gap-2">
-            <Link to="/" className="inline-flex items-center gap-1 text-[#FDAA27] hover:underline font-bold">
-              <Home className="w-3.5 h-3.5" />
-              <span>MAIN PORTAL</span>
+            <Link to="/" className="text-[#D6CEC2] hover:text-[#FDAA27] transition-colors">
+              Portal
             </Link>
-            <span>/</span>
-            <span className="text-[#FAF6F0] font-bold">GEARWEAR WINDOW</span>
+            <span aria-hidden="true">/</span>
+            <span className="text-[#FAF6F0] font-medium">Gearwear</span>
             {activeSubCategory !== 'all' && (
               <>
-                <span>/</span>
-                <span className="text-[#FDAA27] font-bold">
-                  {subCategories.find(s => s.id === activeSubCategory)?.label}
+                <span aria-hidden="true">/</span>
+                <span className="text-[#FDAA27] font-medium">
+                  {subCategories.find((s) => s.id === activeSubCategory)?.label}
                 </span>
               </>
             )}
@@ -250,23 +223,22 @@ export const GearwearPage: React.FC = () => {
 
           <Link
             to="/accessories"
-            className="inline-flex items-center gap-1.5 text-[#FAF6F0] hover:text-[#FDAA27] font-bold transition-colors"
+            className="inline-flex items-center gap-1.5 text-[#D6CEC2] hover:text-[#FDAA27] font-medium transition-colors w-fit"
           >
-            <span>SWITCH TO ACCESSORIES WINDOW</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#FDAA27]" />
+            <span>Explore Accessories</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* Division Header Banner with Dynamic Subcategory Product Background */}
-        <div className="relative overflow-hidden rounded-xs border border-[#2D2720] shadow-2xl min-h-[340px] sm:min-h-[380px] flex items-center bg-[#1A1612]">
-          {/* Dynamic Background Image with AnimatePresence Crossfade */}
+        {/* Division Header with Dynamic Subcategory Product Image */}
+        <section className="relative overflow-hidden border border-[#28231D] min-h-[300px] sm:min-h-[350px] flex items-end bg-[#181512]">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentMeta.image}
-              initial={{ opacity: 0, scale: 1.04 }}
+              initial={{ opacity: 0, scale: 1.03 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.45, ease: 'easeOut' }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="absolute inset-0 z-0"
             >
               <img
@@ -275,85 +247,71 @@ export const GearwearPage: React.FC = () => {
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-center opacity-85"
               />
-              {/* Luxury Obsidian Gradient Overlays for Maximum Contrast & Text Legibility */}
-              <div className="absolute inset-0 bg-[#12100E]/75" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#12100E] via-[#12100E]/90 to-[#12100E]/45 sm:w-4/5" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#12100E] via-transparent to-[#12100E]/50" />
-              <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(ellipse_at_top_right,rgba(253,170,39,0.22),transparent_70%)] pointer-events-none" />
+              {/* Measured Contrast Scrims */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#12100E] via-[#12100E]/82 to-[#12100E]/25" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#12100E]/90 via-transparent to-[#12100E]/30" />
             </motion.div>
           </AnimatePresence>
 
-          {/* Header Content */}
-          <div className="relative z-10 w-full p-8 sm:p-12 lg:p-14 max-w-3xl space-y-4">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#FDAA27] text-[#12100E] font-sans text-xs font-bold uppercase tracking-wider rounded-xs shadow-md">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>{currentMeta.subtitle}</span>
-              </div>
-            </div>
+          {/* Editorial Content */}
+          <div className="relative z-10 w-full p-7 sm:p-11 lg:p-14 max-w-2xl space-y-4">
+            <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#FDAA27]">
+              {currentMeta.subtitle}
+            </p>
 
-            <h1 className="font-serif font-bold text-3xl sm:text-5xl lg:text-6xl text-[#FAF6F0] leading-tight tracking-tight">
+            <h1 className="font-serif font-semibold text-4xl sm:text-5xl lg:text-[54px] text-[#FAF6F0] leading-[1.08]">
               {currentMeta.title}
             </h1>
 
-            <p className="font-sans text-base sm:text-lg text-[#D8CFBF] leading-relaxed font-normal">
+            <p className="font-sans text-sm sm:text-base text-[#D6CEC2] leading-relaxed max-w-xl">
               {currentMeta.description}
             </p>
 
-            {/* Subcategory Technical Badges */}
-            <div className="pt-2 flex flex-wrap gap-2.5 text-xs font-mono text-[#FDAA27]">
-              {currentMeta.badges.map((badge, idx) => (
-                <div key={idx} className="flex items-center gap-1.5 bg-[#12100E]/90 backdrop-blur-sm px-3 py-1.5 rounded-xs border border-[#2D2720]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FDAA27]" />
-                  <span>{badge}</span>
-                </div>
+            {/* Unboxed Metadata Specification Line */}
+            <div className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-sans text-[#9E9486]">
+              {currentMeta.highlights.map((item, idx) => (
+                <React.Fragment key={item}>
+                  {idx > 0 && <span aria-hidden="true">·</span>}
+                  <span>{item}</span>
+                </React.Fragment>
               ))}
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Interactive Subcategory Window Navigator Bar */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#A89E90]">
-            <span>FILTER BY SUBCATEGORY WINDOW:</span>
-            <span className="text-[#FDAA27] font-bold">1-CLICK INSTANT FILTER</span>
-          </div>
-
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-            {subCategories.map((sub) => {
-              const Icon = sub.icon;
-              const isActive = activeSubCategory === sub.id;
-
-              return (
-                <button
-                  key={sub.id}
-                  onClick={() => handleSubCategorySelect(sub.id)}
-                  className={`inline-flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-xs font-sans text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all cursor-pointer border ${
-                    isActive
-                      ? 'bg-[#FDAA27] text-[#12100E] border-[#FDAA27] shadow-lg font-bold'
-                      : sub.featured
-                      ? 'bg-[#1A1612] text-[#FAF6F0] border-[#FDAA27]/60 hover:bg-[#FDAA27]/10'
-                      : 'bg-[#1A1612] text-[#A89E90] border-[#2D2720] hover:border-[#FDAA27] hover:text-[#FAF6F0]'
+        {/* Subcategory Navigation Strip */}
+        <div
+          role="tablist"
+          aria-label="Gearwear Categories"
+          className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none"
+        >
+          {subCategories.map((sub) => {
+            const isActive = activeSubCategory === sub.id;
+            return (
+              <button
+                key={sub.id}
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleSubCategorySelect(sub.id)}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-sans font-medium whitespace-nowrap shrink-0 border transition-colors duration-200 cursor-pointer ${
+                  isActive
+                    ? 'bg-[#FDAA27] text-[#12100E] border-[#FDAA27] font-semibold'
+                    : 'bg-[#181512] text-[#D6CEC2] border-[#28231D] hover:border-[#FDAA27]/60 hover:text-[#FAF6F0]'
+                }`}
+              >
+                <span>{sub.label}</span>
+                <span
+                  className={`font-mono text-xs tabular-nums ${
+                    isActive ? 'text-[#12100E]/75' : 'text-[#9E9486]'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-[#12100E]' : sub.featured ? 'text-[#FDAA27]' : 'text-[#A89E90]'}`} />
-                  <span>{sub.label}</span>
-                  {sub.featured && !isActive && (
-                    <span className="text-[10px] bg-[#FDAA27]/20 text-[#FDAA27] px-1.5 py-0.5 rounded-xs font-mono font-bold">
-                      FEATURED
-                    </span>
-                  )}
-                  <span className={`px-2 py-0.5 rounded-full text-xs font-mono ${
-                    isActive ? 'bg-[#12100E] text-[#FDAA27]' : 'bg-[#12100E] text-[#A89E90]'
-                  }`}>
-                    {sub.count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                  ({sub.count})
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Search & Filter Toolbar */}
@@ -373,25 +331,28 @@ export const GearwearPage: React.FC = () => {
             ))}
           </div>
         ) : (
-          /* Empty Search State */
-          <div className="bg-[#1A1612] rounded-xs p-12 text-center border border-[#2D2720] max-w-lg mx-auto space-y-4 my-12 font-sans">
-            <PackageSearch className="w-12 h-12 text-[#FDAA27] mx-auto" />
-            <h3 className="font-serif font-bold text-2xl text-[#FAF6F0]">No Products Match Filters</h3>
-            <p className="text-sm text-[#A89E90]">
-              No items in this subcategory matched your query. Try resetting filters or choosing &quot;All Gearwear&quot;.
+          <div className="bg-[#181512] p-12 text-center border border-[#28231D] max-w-md mx-auto space-y-4 my-12 font-sans">
+            <PackageSearch className="w-10 h-10 text-[#FDAA27] mx-auto" />
+            <h3 className="font-serif font-semibold text-2xl text-[#FAF6F0]">
+              No matching products
+            </h3>
+            <p className="text-sm text-[#9E9486]">
+              Try adjusting your active search or filter criteria, or view the full division catalogue.
             </p>
-            <div className="flex justify-center gap-3">
+            <div className="flex justify-center gap-3 pt-2">
               <button
-                onClick={() => handleFilterChange({ searchQuery: '', selectedSize: '', selectedColor: '' })}
-                className="px-5 py-2.5 bg-[#FDAA27] text-[#12100E] text-xs font-bold uppercase tracking-widest rounded-xs hover:bg-[#D98A10] cursor-pointer"
+                onClick={() =>
+                  handleFilterChange({ searchQuery: '', selectedSize: '', selectedColor: '' })
+                }
+                className="px-5 py-2.5 bg-[#FDAA27] text-[#12100E] text-xs font-semibold uppercase tracking-wider hover:bg-[#E5971C] transition-colors cursor-pointer"
               >
-                Reset Search
+                Reset Filters
               </button>
               <button
                 onClick={() => handleSubCategorySelect('all')}
-                className="px-5 py-2.5 bg-[#221D18] text-[#FAF6F0] text-xs font-bold uppercase tracking-widest rounded-xs hover:bg-[#2D2720] cursor-pointer border border-[#2D2720]"
+                className="px-5 py-2.5 bg-[#12100E] text-[#FAF6F0] text-xs font-semibold uppercase tracking-wider border border-[#28231D] hover:border-[#FDAA27] transition-colors cursor-pointer"
               >
-                Show All Gearwear
+                All Gearwear
               </button>
             </div>
           </div>
@@ -399,16 +360,15 @@ export const GearwearPage: React.FC = () => {
 
         {/* Load More Pagination */}
         {filteredProducts.length > paginatedProducts.length && (
-          <div className="mt-12 text-center">
+          <div className="pt-6 text-center">
             <button
               onClick={() => setPage((p) => p + 1)}
-              className="px-8 py-4 bg-[#1A1612] border border-[#2D2720] hover:border-[#FDAA27] text-[#FAF6F0] text-sm font-sans font-bold uppercase tracking-widest rounded-xs shadow-md transition-all cursor-pointer"
+              className="px-7 py-3 bg-[#181512] border border-[#28231D] hover:border-[#FDAA27] text-[#FAF6F0] text-xs font-sans font-semibold uppercase tracking-wider transition-colors cursor-pointer tabular-nums"
             >
-              Load More Products ({filteredProducts.length - paginatedProducts.length} remaining)
+              Load More ({filteredProducts.length - paginatedProducts.length} remaining)
             </button>
           </div>
         )}
-
       </div>
     </div>
   );
