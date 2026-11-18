@@ -60,7 +60,7 @@ export const Footer: React.FC = () => {
                   to="/contact?type=product_inquiry"
                   className="inline-flex items-center gap-1 text-[#FDAA27] hover:text-[#FAF6F0] font-medium transition-colors"
                 >
-                  <span>Product Inquiry Form</span>
+                  <span>Product Inquiry</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </li>
@@ -76,7 +76,7 @@ export const Footer: React.FC = () => {
               <p className="text-[#9E9486] leading-relaxed">{companyInfo.address}</p>
               <div className="pt-1 flex flex-col gap-1.5">
                 <a
-                  href={`tel:${companyInfo.phone}`}
+                  href={`tel:${companyInfo.phone.replace(/\s+/g, '')}`}
                   className="hover:text-[#FDAA27] transition-colors tabular-nums w-fit"
                 >
                   {companyInfo.phone}

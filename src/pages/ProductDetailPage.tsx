@@ -5,13 +5,14 @@ import { accessoriesProducts } from '../data/accessories';
 import { Product } from '../types/product';
 import { ImageFallback } from '../components/ui/ImageFallback';
 import { ProductZoomModal } from '../components/products/ProductZoomModal';
+import { ProductInquiryModal } from '../components/products/ProductInquiryModal';
 import { useDocumentSEO } from '../hooks/useDocumentSEO';
 import {
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
   Check,
-  PhoneCall,
+  FileText,
   ZoomIn,
 } from 'lucide-react';
 
@@ -24,6 +25,7 @@ export const ProductDetailPage: React.FC = () => {
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isZoomModalOpen, setIsZoomModalOpen] = useState(false);
+  const [isInfoModalOpen, setIsInfoModalOpen] = useState(false);
 
   useDocumentSEO({
     title: product ? `${product.name} | AFANDI INTERNATIONAL` : 'Product Details',
@@ -374,17 +376,16 @@ export const ProductDetailPage: React.FC = () => {
               </p>
             )}
 
-            {/* Contiguous Inquiry Actions */}
+            {/* Contiguous Product Information Actions */}
             <div className="pt-4 border-t border-[#28231D] flex flex-col sm:flex-row items-stretch gap-3 font-sans">
-              <Link
-                to={`/contact?subject=${encodeURIComponent(
-                  `Inquiry regarding ${product.name} (${product.productCode})`
-                )}`}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#12100E] bg-[#FDAA27] hover:bg-[#E5971C] transition-colors"
+              <button
+                type="button"
+                onClick={() => setIsInfoModalOpen(true)}
+                className="flex-1 inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#12100E] bg-[#FDAA27] hover:bg-[#E5971C] transition-colors cursor-pointer"
               >
-                <PhoneCall className="w-4 h-4" />
-                <span>Request Product Inquiry</span>
-              </Link>
+                <FileText className="w-4 h-4" />
+                <span>Product Information Form</span>
+              </button>
 
               <button
                 type="button"
@@ -408,6 +409,13 @@ export const ProductDetailPage: React.FC = () => {
         onSelectImage={setActiveImageIndex}
         productName={product.name}
         productCode={product.productCode}
+      />
+
+      {/* Simple Product Information & Direct WhatsApp / Email Modal */}
+      <ProductInquiryModal
+        isOpen={isInfoModalOpen}
+        onClose={() => setIsInfoModalOpen(false)}
+        product={product}
       />
     </div>
   );

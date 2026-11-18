@@ -28,7 +28,7 @@ export const HomePage: React.FC = () => {
         url: 'https://afandi-int.com',
         logo: 'https://afandi-int.com/images/logo/brand-logo.png',
         email: 'info@afandi-int.com',
-        telephone: '+18005552326',
+        telephone: '+923306827907',
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Building 04, AFANDI Studio Complex, Atelier Avenue, Suite 400',
@@ -146,7 +146,7 @@ export const HomePage: React.FC = () => {
           {/* Direct Contact Details */}
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2">
             <a
-              href={`tel:${companyInfo.phone}`}
+              href={`tel:${companyInfo.phone.replace(/\s+/g, '')}`}
               className="hover:text-[#FDAA27] transition-colors tabular-nums"
             >
               {companyInfo.phone}

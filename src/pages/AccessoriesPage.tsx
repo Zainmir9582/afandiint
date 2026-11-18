@@ -6,7 +6,8 @@ import { ProductCard } from '../components/products/ProductCard';
 import { ProductFilterSearch } from '../components/products/ProductFilterSearch';
 import { ProductFilterState } from '../types/product';
 import { useDocumentSEO } from '../hooks/useDocumentSEO';
-import { PackageSearch, ArrowRight } from 'lucide-react';
+import { companyInfo } from '../data/company';
+import { PackageSearch, ArrowRight, ArrowUpRight, MessageSquare } from 'lucide-react';
 
 interface SubCategoryMeta {
   title: string;
@@ -222,6 +223,17 @@ export const AccessoriesPage: React.FC = () => {
     setPage(1);
   };
 
+  const categoryQueryKey = activeSubCategory === 'all' ? 'accessories' : activeSubCategory;
+  const categoryInquiryUrl = `/contact?type=product_inquiry&category=${encodeURIComponent(
+    categoryQueryKey
+  )}&subject=${encodeURIComponent(`Category Inquiry: ${currentMeta.title}`)}`;
+  const categoryWhatsappUrl = `https://wa.me/${companyInfo.whatsapp.replace(
+    /[^0-9]/g,
+    ''
+  )}?text=${encodeURIComponent(
+    `Hello AFANDI INTERNATIONAL, I would like to inquire about your ${currentMeta.title} collection.`
+  )}`;
+
   return (
     <div className="pt-24 sm:pt-28 pb-20 min-h-screen bg-[#12100E] text-[#FAF6F0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -276,26 +288,38 @@ export const AccessoriesPage: React.FC = () => {
             </motion.div>
           </AnimatePresence>
 
-          <div className="relative z-10 w-full p-7 sm:p-11 lg:p-14 max-w-2xl space-y-4">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#FDAA27]">
-              {currentMeta.subtitle}
-            </p>
+          <div className="relative z-10 w-full p-7 sm:p-11 lg:p-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-2xl space-y-4">
+              <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#FDAA27]">
+                {currentMeta.subtitle}
+              </p>
 
-            <h1 className="font-serif font-semibold text-4xl sm:text-5xl lg:text-[54px] text-[#FAF6F0] leading-[1.08]">
-              {currentMeta.title}
-            </h1>
+              <h1 className="font-serif font-semibold text-4xl sm:text-5xl lg:text-[54px] text-[#FAF6F0] leading-[1.08]">
+                {currentMeta.title}
+              </h1>
 
-            <p className="font-sans text-sm sm:text-base text-[#D6CEC2] leading-relaxed max-w-xl">
-              {currentMeta.description}
-            </p>
+              <p className="font-sans text-sm sm:text-base text-[#D6CEC2] leading-relaxed max-w-xl">
+                {currentMeta.description}
+              </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-sans text-[#9E9486]">
-              {currentMeta.highlights.map((item, idx) => (
-                <React.Fragment key={item}>
-                  {idx > 0 && <span aria-hidden="true">·</span>}
-                  <span>{item}</span>
-                </React.Fragment>
-              ))}
+              <div className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-sans text-[#9E9486]">
+                {currentMeta.highlights.map((item, idx) => (
+                  <React.Fragment key={item}>
+                    {idx > 0 && <span aria-hidden="true">·</span>}
+                    <span>{item}</span>
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
+
+            <div className="shrink-0">
+              <Link
+                to={categoryInquiryUrl}
+                className="inline-flex items-center gap-2 px-5 py-3 bg-[#FDAA27] hover:bg-[#E5971C] text-[#12100E] text-xs font-sans font-semibold uppercase tracking-wider transition-colors whitespace-nowrap"
+              >
+                <span>Inquire About {currentMeta.title}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
         </section>
@@ -388,6 +412,47 @@ export const AccessoriesPage: React.FC = () => {
             </button>
           </div>
         )}
+
+        {/* Direct Category Inquiry Strip */}
+        <section className="mt-12 border-t border-[#28231D] pt-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-1.5 max-w-xl">
+            <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#FDAA27]">
+              Category Inquiry
+            </p>
+            <h2 className="font-serif font-semibold text-2xl sm:text-3xl text-[#FAF6F0]">
+              Request custom specs or bulk orders for {currentMeta.title}
+            </h2>
+            <p className="font-sans text-sm text-[#9E9486]">
+              Reach our product desk directly on{' '}
+              <a
+                href={`tel:${companyInfo.phone.replace(/\s+/g, '')}`}
+                className="text-[#FAF6F0] hover:text-[#FDAA27] tabular-nums font-medium"
+              >
+                {companyInfo.phone}
+              </a>{' '}
+              or submit an inquiry pre-filled for this category.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              to={categoryInquiryUrl}
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#FDAA27] hover:bg-[#E5971C] text-[#12100E] text-xs font-sans font-semibold uppercase tracking-wider transition-colors"
+            >
+              <span>Submit Category Inquiry</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+            <a
+              href={categoryWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#181512] border border-[#28231D] hover:border-[#FDAA27] text-[#FAF6F0] hover:text-[#FDAA27] text-xs font-sans font-semibold uppercase tracking-wider transition-colors"
+            >
+              <MessageSquare className="w-4 h-4 text-[#FDAA27]" />
+              <span>WhatsApp Inquiry</span>
+            </a>
+          </div>
+        </section>
       </div>
     </div>
   );
