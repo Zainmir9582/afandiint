@@ -11,7 +11,7 @@ export const ManufacturingBanner: React.FC = () => {
       <div className="absolute inset-0 z-0 opacity-40">
         <ImageFallback
           src="/images/company/quality.jpg"
-          alt="AFANDINT Quality Control Inspection"
+          alt="AFANDI INTERNATIONAL Quality Control Inspection"
           aspectRatio="aspect-16/9"
           className="w-full h-full object-cover"
         />

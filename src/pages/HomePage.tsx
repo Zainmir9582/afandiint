@@ -6,9 +6,11 @@ import { useDocumentSEO } from '../hooks/useDocumentSEO';
 
 export const HomePage: React.FC = () => {
   useDocumentSEO({
-    title: 'AFANDI INTERNATIONAL | Premium Gearwear & Accessories',
+    title: 'AFANDI INTERNATIONAL | Gearwear, Gloves & Carry Goods',
     description:
-      'Official digital showroom of AFANDI INTERNATIONAL. Explore handcrafted leather goods, workwear gloves, outerwear shells, and carry accessories.',
+      'Official showcase of AFANDI INTERNATIONAL. Custom manufacturer of leather workwear gloves, outerwear shells, leather wallets, carry bags, and bronze hardware.',
+    keywords:
+      'AFANDI INTERNATIONAL, leather gloves manufacturer, workwear gloves, tactical gloves, outerwear jackets, leather wallets, carry backpacks, bronze hardware, OEM supplier',
     canonicalPath: '/',
     image: '/images/logo/brand-logo.png',
     type: 'website',
@@ -19,7 +21,7 @@ export const HomePage: React.FC = () => {
         name: 'AFANDI INTERNATIONAL',
         url: 'https://afandi-int.com',
         description:
-          'AFANDI INTERNATIONAL digital product catalogue showcasing premium manufacturing, gearwear, and accessories.',
+          'Official digital product showcase of AFANDI INTERNATIONAL featuring custom Gearwear and Accessories.',
       },
       {
         '@context': 'https://schema.org',
@@ -29,10 +31,6 @@ export const HomePage: React.FC = () => {
         logo: 'https://afandi-int.com/images/logo/brand-logo.png',
         email: 'info@afandi-int.com',
         telephone: '+923306827907',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'Building 04, AFANDI Studio Complex, Atelier Avenue, Suite 400',
-        },
       },
     ],
   });
@@ -47,14 +45,14 @@ export const HomePage: React.FC = () => {
       title: 'GEARWEAR',
       to: '/gearwear',
       image: '/images/gearwear/tactical_gloves.jpg',
-      alt: 'AFANDI Gearwear Collection',
+      alt: 'AFANDI INTERNATIONAL Gearwear — Workwear Gloves, Jackets & Trousers',
     },
     {
       id: 'accessories',
       title: 'ACCESSORIES',
       to: '/accessories',
       image: '/images/accessories/edc_wallet.jpg',
-      alt: 'AFANDI Accessories Collection',
+      alt: 'AFANDI INTERNATIONAL Accessories — Leather Wallets, Bags, Belts & Bronze Hardware',
     },
   ];
 

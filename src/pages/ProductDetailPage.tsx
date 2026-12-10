@@ -6,9 +6,11 @@ import { Product } from '../types/product';
 import { ImageFallback } from '../components/ui/ImageFallback';
 import { ProductZoomModal } from '../components/products/ProductZoomModal';
 import { ProductInquiryModal } from '../components/products/ProductInquiryModal';
+import { ProductCard } from '../components/products/ProductCard';
 import { useDocumentSEO } from '../hooks/useDocumentSEO';
 import {
   ArrowLeft,
+  ArrowRight,
   ChevronLeft,
   ChevronRight,
   Check,
@@ -27,39 +29,54 @@ export const ProductDetailPage: React.FC = () => {
   const [isZoomModalOpen, setIsZoomModalOpen] = useState(false);
   const [isInfoModalOpen, setIsInfoModalOpen] = useState(false);
 
+  const relatedProducts = product
+    ? [
+        ...allProducts.filter(
+          (p) => p.id !== product.id && p.subCategory === product.subCategory
+        ),
+        ...allProducts.filter(
+          (p) =>
+            p.id !== product.id &&
+            p.category === product.category &&
+            p.subCategory !== product.subCategory
+        ),
+      ].slice(0, 4)
+    : [];
+
+  const toAbsoluteUrl = (path: string) =>
+    path.startsWith('http') ? path : `https://afandi-int.com${path.startsWith('/') ? path : `/${path}`}`;
+
   useDocumentSEO({
-    title: product ? `${product.name} | AFANDI INTERNATIONAL` : 'Product Details',
+    title: product ? `${product.name} | AFANDI INTERNATIONAL` : 'Product Specifications | AFANDI INTERNATIONAL',
     description: product
-      ? `${product.shortDescription} Manufactured with ${product.material}. Ref Code: ${product.productCode}. Designed by AFANDI INTERNATIONAL.`
+      ? `${product.shortDescription} Crafted with ${product.material} (${product.productCode}). Manufactured by AFANDI INTERNATIONAL.`
       : 'AFANDI INTERNATIONAL product specifications and craftsmanship catalog.',
+    keywords: product
+      ? `${product.name}, ${product.subCategoryTitle || product.category}, ${product.productCode}, AFANDI INTERNATIONAL, custom manufacturing`
+      : 'AFANDI INTERNATIONAL, product specifications',
     canonicalPath: product ? `/products/${product.slug}` : '',
     image: product?.coverImage,
     type: 'product',
+    noIndex: !product,
     schema: product
       ? [
           {
             '@context': 'https://schema.org',
             '@type': 'Product',
             name: product.name,
-            image:
-              product.gallery && product.gallery.length > 0
-                ? product.gallery
-                : [product.coverImage],
+            image: (product.gallery && product.gallery.length > 0
+              ? product.gallery
+              : [product.coverImage]
+            ).map(toAbsoluteUrl),
             description: product.longDescription,
             sku: product.productCode,
+            url: `https://afandi-int.com/products/${product.slug}`,
             brand: {
               '@type': 'Brand',
               name: 'AFANDI INTERNATIONAL',
             },
             material: product.material,
-            category: product.category,
-            offers: {
-              '@type': 'Offer',
-              availability: 'https://schema.org/InStock',
-              price: '0',
-              priceCurrency: 'USD',
-              url: `https://afandi-int.com/products/${product.slug}`,
-            },
+            category: product.subCategoryTitle || product.category,
           },
           {
             '@context': 'https://schema.org',
@@ -185,8 +202,11 @@ export const ProductDetailPage: React.FC = () => {
             >
               <ImageFallback
                 src={galleryImages[activeImageIndex]}
-                alt={`${product.name} - Photo ${activeImageIndex + 1}`}
+                alt={`${product.name} (${product.productCode}) — ${product.subCategoryTitle || product.category} view ${activeImageIndex + 1}`}
                 aspectRatio="aspect-4/3"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
                 className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
               />
 
@@ -249,8 +269,10 @@ export const ProductDetailPage: React.FC = () => {
                   >
                     <ImageFallback
                       src={img}
-                      alt={`Thumbnail ${idx + 1}`}
+                      alt={`${product.name} thumbnail ${idx + 1}`}
                       aspectRatio="aspect-4/3"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </button>
@@ -398,6 +420,42 @@ export const ProductDetailPage: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Related Products Internal Linking */}
+        {relatedProducts.length > 0 && (
+          <section
+            aria-labelledby="related-products-heading"
+            className="pt-12 mt-12 border-t border-[#28231D] space-y-6"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-1">
+                <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#FDAA27]">
+                  Related Specifications
+                </p>
+                <h2
+                  id="related-products-heading"
+                  className="font-serif font-semibold text-2xl sm:text-3xl text-[#FAF6F0]"
+                >
+                  More from AFANDI INTERNATIONAL {product.category === 'gearwear' ? 'Gearwear' : 'Accessories'}
+                </h2>
+              </div>
+
+              <Link
+                to={`/${product.category}`}
+                className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold uppercase tracking-wider text-[#D6CEC2] hover:text-[#FDAA27] transition-colors w-fit"
+              >
+                <span>View Full {product.category === 'gearwear' ? 'Gearwear' : 'Accessories'}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {relatedProducts.map((item) => (
+                <ProductCard key={item.id} product={item} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
 
       {/* Full Screen Interactive Zoom Modal */}

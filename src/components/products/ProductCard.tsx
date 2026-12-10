@@ -18,8 +18,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       <div className="relative overflow-hidden bg-[#0E0C0A] aspect-4/3 border-b border-[#28231D]">
         <ImageFallback
           src={product.coverImage}
-          alt={product.name}
+          alt={`${product.name} — ${product.subCategoryTitle || product.category} (${product.productCode})`}
           aspectRatio="aspect-4/3"
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
         />
       </div>

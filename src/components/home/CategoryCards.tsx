@@ -37,7 +37,7 @@ export const CategoryCards: React.FC = () => {
             <div className="absolute inset-0 z-0">
               <ImageFallback
                 src="/images/gearwear/banner.jpg"
-                alt="AFANDINT Tactical & Industrial Gearwear Collection"
+                alt="AFANDI INTERNATIONAL Tactical & Industrial Gearwear Collection"
                 aspectRatio="aspect-square"
                 className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
               />
@@ -84,7 +84,7 @@ export const CategoryCards: React.FC = () => {
             <div className="absolute inset-0 z-0">
               <ImageFallback
                 src="/images/hosiery/banner.jpg"
-                alt="AFANDINT Technical Hosiery Collection"
+                alt="AFANDI INTERNATIONAL Technical Hosiery Collection"
                 aspectRatio="aspect-square"
                 className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
               />

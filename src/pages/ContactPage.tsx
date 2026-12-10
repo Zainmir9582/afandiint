@@ -33,9 +33,11 @@ export const ContactPage: React.FC = () => {
   const categoryLabel = CATEGORY_LABEL_MAP[categoryParam] || '';
 
   useDocumentSEO({
-    title: 'Contact Details | AFANDI INTERNATIONAL Official Desk',
+    title: 'Contact AFANDI INTERNATIONAL | Direct Manufacturing Desk',
     description:
-      'Contact AFANDI INTERNATIONAL directly via phone (+92 330 6827907), WhatsApp, or email (info@afandi-int.com) for product collections, specifications, and corporate orders.',
+      'Contact AFANDI INTERNATIONAL via phone (+92 330 6827907), WhatsApp, or email (info@afandi-int.com) for custom gloves, outerwear, leather goods, and bulk inquiries.',
+    keywords:
+      'contact AFANDI INTERNATIONAL, custom gloves inquiry, OEM outerwear manufacturer contact, wholesale leather accessories',
     canonicalPath: '/contact',
     schema: [
       {

@@ -11,8 +11,10 @@ import { PackageSearch, ArrowRight, ArrowUpRight, MessageSquare } from 'lucide-r
 
 interface SubCategoryMeta {
   title: string;
+  seoTitle: string;
   subtitle: string;
   description: string;
+  keywords: string;
   image: string;
   imageAlt: string;
   highlights: string[];
@@ -21,47 +23,62 @@ interface SubCategoryMeta {
 const accessoriesCategoryMeta: Record<string, SubCategoryMeta> = {
   all: {
     title: 'Accessories Collection',
+    seoTitle: 'Leather Wallets, Bags, Belts & Hardware | AFANDI INTERNATIONAL',
     subtitle: 'Carry & Leather Goods Division',
     description:
-      'Form, utility, and natural patina unite across our carry backpacks, woven belts, full-grain leather wallets, and solid bronze hardware.',
+      'Browse AFANDI INTERNATIONAL Accessories: full-grain leather wallets, weekender backpacks, heavy webbing belts, and machined bronze carry hardware.',
+    keywords:
+      'AFANDI INTERNATIONAL accessories, leather wallets manufacturer, waxed canvas backpacks, webbing belts, solid bronze carabiner, everyday carry goods',
     image: '/images/accessories/banner.jpg',
-    imageAlt: 'Afandi International Accessories Showcase',
+    imageAlt: 'AFANDI INTERNATIONAL Accessories — Leather Wallets, Bags & Belts',
     highlights: ['Full-Grain Leathers', 'Solid Brass Hardware', 'Lifetime Craftsmanship'],
   },
   wallets: {
     title: 'Wallets & Leather Goods',
+    seoTitle: 'Full-Grain Leather Wallets & Folios | AFANDI INTERNATIONAL',
     subtitle: 'Handcrafted Leather',
     description:
-      'Vegetable-tanned Italian leather folios, RFID-shielded bifold wallets, and tablet sleeves shaped for daily organization and enduring patina.',
+      'Vegetable-tanned Italian cowhide bifold wallets and padded leather tablet folios built for daily organization and enduring natural patina.',
+    keywords:
+      'full-grain leather wallet, RFID bifold wallet supplier, leather document folio, AFANDI INTERNATIONAL leather goods',
     image: '/images/accessories/edc_wallet.jpg',
-    imageAlt: 'Afandi International Leather EDC Wallets',
+    imageAlt: 'AFANDI INTERNATIONAL Full-Grain Leather Wallets',
     highlights: ['Vegetable-Tanned Cowhide', 'RFID Shielded Core', 'Hand-Burnished Edges'],
   },
   bags: {
     title: 'Backpacks & Carry Bags',
+    seoTitle: 'Canvas Backpacks & Commuter Bags | AFANDI INTERNATIONAL',
     subtitle: 'Weekender & Commuter Bags',
     description:
-      'Structured commuter rolltops, travel weekenders, and everyday carry packs built for weather resistance and balanced weight distribution.',
+      'Structured commuter daypacks and waxed canvas leather weekender backpacks engineered by AFANDI INTERNATIONAL for weather protection and utility.',
+    keywords:
+      'waxed canvas weekender backpack, everyday transit daypack, custom carry bags manufacturer, AFANDI INTERNATIONAL',
     image: '/images/accessories/backpack.jpg',
-    imageAlt: 'Afandi International Carry Backpacks',
+    imageAlt: 'AFANDI INTERNATIONAL Carry Backpacks & Travel Bags',
     highlights: ['Weather-Resistant Canvas', 'YKK® Zippers', 'Ergonomic Harness'],
   },
   belts: {
     title: 'Belts & Heavy Webbing',
+    seoTitle: 'Woven Webbing & Heavy Duty Belts | AFANDI INTERNATIONAL',
     subtitle: 'Utility Belts',
     description:
-      'High-tensile woven webbing belts paired with forged quick-release alloy buckles and full-grain leather finishing.',
+      'High-tensile woven webbing belts and dual-layer riggers belts paired with solid bronze or forged quick-release buckles for workwear durability.',
+    keywords:
+      'woven webbing belt, tactical riggers belt manufacturer, bronze buckle belt, AFANDI INTERNATIONAL',
     image: '/images/accessories/belts_header.jpg',
-    imageAlt: 'Afandi International Belts & Webbing',
+    imageAlt: 'AFANDI INTERNATIONAL Belts & Heavy Webbing',
     highlights: ['Forged Quick-Release Buckle', 'High-Tensile Webbing', 'Box-Stitched Seams'],
   },
   hardware: {
     title: 'Bronze Hardware & Clips',
+    seoTitle: 'Solid Bronze Carabiners & Key Hooks | AFANDI INTERNATIONAL',
     subtitle: 'Solid Brass & Bronze',
     description:
-      'Precision-machined marine bronze and solid brass key clips, spring carabiners, and heavy-duty split rings built for everyday carry.',
+      'Precision-machined marine bronze and solid brass key clips, spring carabiners, and bridle leather belt loops crafted for everyday carry.',
+    keywords:
+      'solid bronze carabiner, brass key hook manufacturer, EDC bronze hardware, AFANDI INTERNATIONAL',
     image: '/images/accessories/hardware_header.jpg',
-    imageAlt: 'Afandi International Solid Bronze Hardware',
+    imageAlt: 'AFANDI INTERNATIONAL Solid Bronze Carry Hardware',
     highlights: ['Solid Marine Bronze', 'Natural Aging Patina', 'Stainless Steel Gates'],
   },
 };
@@ -73,13 +90,36 @@ export const AccessoriesPage: React.FC = () => {
 
   const currentMeta = accessoriesCategoryMeta[activeSubCategory] || accessoriesCategoryMeta.all;
 
+  const visibleCollectionProducts = useMemo(() => {
+    return activeSubCategory === 'all'
+      ? accessoriesProducts
+      : accessoriesProducts.filter((p) => p.subCategory === activeSubCategory);
+  }, [activeSubCategory]);
+
   useDocumentSEO({
-    title: `${currentMeta.title} | AFANDI INTERNATIONAL`,
+    title: currentMeta.seoTitle,
     description: currentMeta.description,
-    canonicalPath:
-      activeSubCategory === 'all' ? '/accessories' : `/accessories?sub=${activeSubCategory}`,
+    keywords: currentMeta.keywords,
+    canonicalPath: '/accessories',
     image: currentMeta.image,
     schema: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: `${currentMeta.title} — AFANDI INTERNATIONAL`,
+        description: currentMeta.description,
+        url: 'https://afandi-int.com/accessories',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: visibleCollectionProducts.length,
+          itemListElement: visibleCollectionProducts.map((p, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: p.name,
+            url: `https://afandi-int.com/products/${p.slug}`,
+          })),
+        },
+      },
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
@@ -91,16 +131,6 @@ export const AccessoriesPage: React.FC = () => {
             name: 'Accessories',
             item: 'https://afandi-int.com/accessories',
           },
-          ...(activeSubCategory !== 'all'
-            ? [
-                {
-                  '@type': 'ListItem',
-                  position: 3,
-                  name: currentMeta.title,
-                  item: `https://afandi-int.com/accessories?sub=${activeSubCategory}`,
-                },
-              ]
-            : []),
         ],
       },
     ],
@@ -367,13 +397,17 @@ export const AccessoriesPage: React.FC = () => {
         />
 
         {/* Product Grid */}
-        {paginatedProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {paginatedProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        ) : (
+        <section aria-labelledby="accessories-catalogue-heading">
+          <h2 id="accessories-catalogue-heading" className="sr-only">
+            {currentMeta.title} Catalogue
+          </h2>
+          {paginatedProducts.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {paginatedProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          ) : (
           <div className="bg-[#181512] p-12 text-center border border-[#28231D] max-w-md mx-auto space-y-4 my-12 font-sans">
             <PackageSearch className="w-10 h-10 text-[#FDAA27] mx-auto" />
             <h3 className="font-serif font-semibold text-2xl text-[#FAF6F0]">
@@ -400,6 +434,7 @@ export const AccessoriesPage: React.FC = () => {
             </div>
           </div>
         )}
+        </section>
 
         {/* Load More Pagination */}
         {filteredProducts.length > paginatedProducts.length && (

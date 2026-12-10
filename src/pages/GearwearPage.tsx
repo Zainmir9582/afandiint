@@ -11,8 +11,10 @@ import { PackageSearch, ArrowRight, ArrowUpRight, MessageSquare } from 'lucide-r
 
 interface SubCategoryMeta {
   title: string;
+  seoTitle: string;
   subtitle: string;
   description: string;
+  keywords: string;
   image: string;
   imageAlt: string;
   highlights: string[];
@@ -21,47 +23,62 @@ interface SubCategoryMeta {
 const gearwearCategoryMeta: Record<string, SubCategoryMeta> = {
   all: {
     title: 'Gearwear Collection',
+    seoTitle: 'Gearwear, Workwear Gloves & Outerwear | AFANDI INTERNATIONAL',
     subtitle: 'Apparel & Handwear Division',
     description:
-      'Crafted with select leathers, weatherproof shells, and durable seams. Browse workwear gloves, field jackets, trousers, and insulated mid-layers.',
+      'Explore AFANDI INTERNATIONAL Gearwear: custom leather workwear gloves, tactical gloves, weatherproof field jackets, cargo trousers, and insulated vests.',
+    keywords:
+      'AFANDI INTERNATIONAL gearwear, workwear gloves manufacturer, tactical gloves supplier, field jackets, cargo workwear trousers, insulated vests',
     image: '/images/gearwear/banner.jpg',
-    imageAlt: 'Afandi International Gearwear Showcase',
+    imageAlt: 'AFANDI INTERNATIONAL Gearwear — Workwear Gloves, Jackets & Trousers',
     highlights: ['Genuine Cowhide Leathers', 'Reinforced Double Seams', 'ISO 9001 Production'],
   },
   gloves: {
     title: 'Gloves & Handwear',
+    seoTitle: 'Workwear, Leather & Tactical Gloves | AFANDI INTERNATIONAL',
     subtitle: 'Handwear Craftsmanship',
     description:
-      'Specialized industrial, craftsman, and riding gloves made with top-grain cowhide leather, protective knuckle construction, and reinforced palms.',
+      'Custom industrial, mechanic, thermal grip, and cowhide leather gloves engineered for abrasion protection, knuckle impact defense, and reliable dexterity.',
+    keywords:
+      'leather work gloves, tactical gloves manufacturer, mechanic utility gloves, thermal grip gloves, EN 388 handwear supplier, AFANDI INTERNATIONAL',
     image: '/images/gearwear/tactical_gloves.jpg',
-    imageAlt: 'Afandi International Handwear & Gloves',
+    imageAlt: 'AFANDI INTERNATIONAL Handwear & Leather Work Gloves',
     highlights: ['A-Grade Cowhide Leather', 'Impact Knuckle Defense', 'Articulated Grip'],
   },
   jackets: {
     title: 'Jackets & Outerwear',
+    seoTitle: 'Weatherproof Field Jackets & Outerwear | AFANDI INTERNATIONAL',
     subtitle: 'Weatherproof Shells',
     description:
-      'All-weather field jackets and storm shells engineered with water-resistant exterior membranes, sealed closures, and breathable comfort.',
+      'All-weather field jackets and storm shells engineered by AFANDI INTERNATIONAL with water-resistant membranes, sealed closures, and breathable comfort.',
+    keywords:
+      'weatherproof field jacket, technical outerwear supplier, custom workwear jackets, AFANDI INTERNATIONAL outerwear',
     image: '/images/gearwear/jacket.jpg',
-    imageAlt: 'Afandi International Jackets & Outerwear',
+    imageAlt: 'AFANDI INTERNATIONAL Jackets & Weatherproof Outerwear',
     highlights: ['Water-Repellent Shell', 'Thermal Insulation', 'Heavy-Duty YKK® Hardware'],
   },
   pants: {
     title: 'Trousers & Workwear',
+    seoTitle: 'Workwear & Cargo Utility Trousers | AFANDI INTERNATIONAL',
     subtitle: 'Ergonomic Workwear',
     description:
-      'Heavy-duty cotton canvas and stretch-twill trousers tailored for unrestricted movement, reinforced strain points, and lasting utility.',
+      'Heavy-duty cotton twill and stretch cargo trousers tailored for unrestricted movement, reinforced strain points, and lasting industrial utility.',
+    keywords:
+      'minimalist cargo trousers, stretch workwear pants, reinforced utility trousers, AFANDI INTERNATIONAL',
     image: '/images/gearwear/pants.jpg',
-    imageAlt: 'Afandi International Workwear Trousers',
+    imageAlt: 'AFANDI INTERNATIONAL Workwear Cargo Trousers',
     highlights: ['Durable Cotton Ripstop', 'Reinforced Knee Panels', 'Concealed Utility Pockets'],
   },
   vests: {
     title: 'Vests & Mid-Layers',
+    seoTitle: 'Insulated Vests & Thermal Gilets | AFANDI INTERNATIONAL',
     subtitle: 'All-Season Layering',
     description:
-      'Lightweight insulated gilets and multi-pocket vests designed for balanced core warmth and effortless everyday layering.',
+      'Lightweight insulated gilets and thermal vests designed by AFANDI INTERNATIONAL for balanced core warmth and effortless everyday layering.',
+    keywords:
+      'insulated lightweight gilet, thermal workwear vest, custom layering vest, AFANDI INTERNATIONAL',
     image: '/images/gearwear/vest_header.jpg',
-    imageAlt: 'Afandi International Thermal Vests',
+    imageAlt: 'AFANDI INTERNATIONAL Insulated Thermal Vests',
     highlights: ['Lightweight Thermal Core', 'Water-Resistant Finish', 'Durable Hardware'],
   },
 };
@@ -73,28 +90,42 @@ export const GearwearPage: React.FC = () => {
 
   const currentMeta = gearwearCategoryMeta[activeSubCategory] || gearwearCategoryMeta.all;
 
+  const visibleCollectionProducts = useMemo(() => {
+    return activeSubCategory === 'all'
+      ? gearwearProducts
+      : gearwearProducts.filter((p) => p.subCategory === activeSubCategory);
+  }, [activeSubCategory]);
+
   useDocumentSEO({
-    title: `${currentMeta.title} | AFANDI INTERNATIONAL`,
+    title: currentMeta.seoTitle,
     description: currentMeta.description,
-    canonicalPath: activeSubCategory === 'all' ? '/gearwear' : `/gearwear?sub=${activeSubCategory}`,
+    keywords: currentMeta.keywords,
+    canonicalPath: '/gearwear',
     image: currentMeta.image,
     schema: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: `${currentMeta.title} — AFANDI INTERNATIONAL`,
+        description: currentMeta.description,
+        url: 'https://afandi-int.com/gearwear',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: visibleCollectionProducts.length,
+          itemListElement: visibleCollectionProducts.map((p, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: p.name,
+            url: `https://afandi-int.com/products/${p.slug}`,
+          })),
+        },
+      },
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Portal', item: 'https://afandi-int.com/' },
           { '@type': 'ListItem', position: 2, name: 'Gearwear', item: 'https://afandi-int.com/gearwear' },
-          ...(activeSubCategory !== 'all'
-            ? [
-                {
-                  '@type': 'ListItem',
-                  position: 3,
-                  name: currentMeta.title,
-                  item: `https://afandi-int.com/gearwear?sub=${activeSubCategory}`,
-                },
-              ]
-            : []),
         ],
       },
     ],
@@ -348,13 +379,17 @@ export const GearwearPage: React.FC = () => {
         />
 
         {/* Product Grid */}
-        {paginatedProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {paginatedProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        ) : (
+        <section aria-labelledby="gearwear-catalogue-heading">
+          <h2 id="gearwear-catalogue-heading" className="sr-only">
+            {currentMeta.title} Catalogue
+          </h2>
+          {paginatedProducts.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {paginatedProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          ) : (
           <div className="bg-[#181512] p-12 text-center border border-[#28231D] max-w-md mx-auto space-y-4 my-12 font-sans">
             <PackageSearch className="w-10 h-10 text-[#FDAA27] mx-auto" />
             <h3 className="font-serif font-semibold text-2xl text-[#FAF6F0]">
@@ -381,6 +416,7 @@ export const GearwearPage: React.FC = () => {
             </div>
           </div>
         )}
+        </section>
 
         {/* Load More Pagination */}
         {filteredProducts.length > paginatedProducts.length && (

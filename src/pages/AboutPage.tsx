@@ -7,12 +7,22 @@ import { useDocumentSEO } from '../hooks/useDocumentSEO';
 
 export const AboutPage: React.FC = () => {
   useDocumentSEO({
-    title: 'About Us | AFANDI INTERNATIONAL Manufacturing & Heritage',
+    title: 'About AFANDI INTERNATIONAL | Custom Manufacturing Heritage',
     description:
-      'Learn about AFANDI INTERNATIONAL design heritage, ISO 9001 quality standards, and master craftsmanship across gearwear and carry accessories.',
+      'Discover AFANDI INTERNATIONAL manufacturing heritage, ISO 9001 quality inspection, and custom production of workwear gloves, outerwear, and leather carry goods.',
+    keywords:
+      'about AFANDI INTERNATIONAL, ISO 9001 manufacturer, leather gloves factory, outerwear supplier, OEM apparel manufacturer',
     canonicalPath: '/about',
     image: '/images/company/factory.jpg',
     schema: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: 'About AFANDI INTERNATIONAL',
+        url: 'https://afandi-int.com/about',
+        description:
+          'Design heritage, ISO 9001 quality standards, and manufacturing capabilities of AFANDI INTERNATIONAL.',
+      },
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
@@ -107,9 +117,9 @@ export const AboutPage: React.FC = () => {
       {/* 3. Guiding Principles: Editorial 2-Column Spread */}
       <section className="py-16 sm:py-20 bg-[#151310] border-b border-[#28231D]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#FDAA27]">
+          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#FDAA27]">
             Guiding Principles
-          </p>
+          </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-0 md:divide-x divide-[#28231D]">
             <div className="md:pr-12 space-y-3">
@@ -186,13 +196,27 @@ export const AboutPage: React.FC = () => {
             </p>
           </div>
 
-          <Link
-            to="/contact?type=product_inquiry"
-            className="inline-flex items-center gap-2 px-7 py-4 bg-[#FDAA27] hover:bg-[#E5971C] text-[#12100E] font-sans font-semibold text-xs uppercase tracking-wider transition-colors shrink-0"
-          >
-            <span>Submit Product Inquiry</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              to="/gearwear"
+              className="inline-flex items-center gap-2 px-5 py-4 bg-[#181512] border border-[#28231D] hover:border-[#FDAA27] text-[#FAF6F0] hover:text-[#FDAA27] font-sans font-semibold text-xs uppercase tracking-wider transition-colors"
+            >
+              <span>Gearwear Collection</span>
+            </Link>
+            <Link
+              to="/accessories"
+              className="inline-flex items-center gap-2 px-5 py-4 bg-[#181512] border border-[#28231D] hover:border-[#FDAA27] text-[#FAF6F0] hover:text-[#FDAA27] font-sans font-semibold text-xs uppercase tracking-wider transition-colors"
+            >
+              <span>Accessories Collection</span>
+            </Link>
+            <Link
+              to="/contact?type=product_inquiry"
+              className="inline-flex items-center gap-2 px-7 py-4 bg-[#FDAA27] hover:bg-[#E5971C] text-[#12100E] font-sans font-semibold text-xs uppercase tracking-wider transition-colors"
+            >
+              <span>Submit Product Inquiry</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
     </div>

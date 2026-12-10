@@ -3,9 +3,11 @@ import { useEffect } from 'react';
 export interface SEOConfig {
   title: string;
   description: string;
+  keywords?: string;
   canonicalPath?: string;
   image?: string;
   type?: 'website' | 'article' | 'product';
+  noIndex?: boolean;
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -16,9 +18,11 @@ const SITE_NAME = 'AFANDI INTERNATIONAL';
 export function useDocumentSEO({
   title,
   description,
+  keywords,
   canonicalPath = '',
   image = DEFAULT_IMAGE,
   type = 'website',
+  noIndex = false,
   schema,
 }: SEOConfig) {
   useEffect(() => {
@@ -39,11 +43,26 @@ export function useDocumentSEO({
       element.setAttribute('content', content);
     };
 
-    // 2. Standard Meta Description
+    // 2. Standard Meta Description, Keywords & Robots
     setMetaTag('name', 'description', description);
+    if (keywords) {
+      setMetaTag('name', 'keywords', keywords);
+    }
+    setMetaTag(
+      'name',
+      'robots',
+      noIndex
+        ? 'noindex, follow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
 
     // 3. OpenGraph Tags
-    const canonicalUrl = `${BASE_URL}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+    const normalizedPath = canonicalPath
+      ? canonicalPath.startsWith('/')
+        ? canonicalPath
+        : `/${canonicalPath}`
+      : '/';
+    const canonicalUrl = `${BASE_URL}${normalizedPath}`;
     const fullImageUrl = image.startsWith('http') ? image : `${BASE_URL}${image.startsWith('/') ? image : `/${image}`}`;
 
     setMetaTag('property', 'og:title', formattedTitle);
@@ -59,14 +78,27 @@ export function useDocumentSEO({
     setMetaTag('name', 'twitter:description', description);
     setMetaTag('name', 'twitter:image', fullImageUrl);
 
-    // 5. Canonical Link
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.setAttribute('href', canonicalUrl);
+    // 5. Canonical Link & International Hreflang Alternates
+    const setLinkTag = (selector: string, attrs: Record<string, string>) => {
+      let link = document.querySelector(selector);
+      if (!link) {
+        link = document.createElement('link');
+        document.head.appendChild(link);
+      }
+      Object.entries(attrs).forEach(([k, v]) => link!.setAttribute(k, v));
+    };
+
+    setLinkTag('link[rel="canonical"]', { rel: 'canonical', href: canonicalUrl });
+    setLinkTag('link[rel="alternate"][hreflang="en"]', {
+      rel: 'alternate',
+      hreflang: 'en',
+      href: canonicalUrl,
+    });
+    setLinkTag('link[rel="alternate"][hreflang="x-default"]', {
+      rel: 'alternate',
+      hreflang: 'x-default',
+      href: canonicalUrl,
+    });
 
     // 6. JSON-LD Structured Data
     const scriptId = 'page-seo-jsonld';
@@ -88,5 +120,5 @@ export function useDocumentSEO({
       const el = document.getElementById(scriptId);
       if (el) el.remove();
     };
-  }, [title, description, canonicalPath, image, type, schema]);
+  }, [title, description, keywords, canonicalPath, image, type, noIndex, schema]);
 }

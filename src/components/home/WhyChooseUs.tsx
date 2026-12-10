@@ -23,7 +23,7 @@ export const WhyChooseUs: React.FC = () => {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
           <span className="text-xs font-bold uppercase tracking-widest text-[#C58B52]">
-            WHY CHOOSE AFANDINT
+            WHY CHOOSE AFANDI INTERNATIONAL
           </span>
           <h2 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#172B2A]">
             Built on Industrial Integrity
@@ -59,7 +59,7 @@ export const WhyChooseUs: React.FC = () => {
               </div>
 
               <div className="pt-6 mt-6 border-t border-stone-100 flex items-center justify-between text-xs font-medium text-stone-400">
-                <span>AFANDINT GUARANTEE</span>
+                <span>AFANDI INTERNATIONAL GUARANTEE</span>
                 <span className="text-[#C58B52] font-mono">0{index + 1}</span>
               </div>
             </motion.div>
