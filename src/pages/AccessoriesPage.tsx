@@ -154,7 +154,7 @@ export const AccessoriesPage: React.FC = () => {
   const [filters, setFilters] = useState<ProductFilterState>({
     searchQuery: '',
     category: 'accessories',
-    selectedSize: '',
+    selectedFeature: '',
     selectedColor: '',
     sortBy: 'featured',
   });
@@ -164,6 +164,7 @@ export const AccessoriesPage: React.FC = () => {
 
   const handleSubCategorySelect = (sub: string) => {
     setActiveSubCategory(sub);
+    setFilters((prev) => ({ ...prev, selectedFeature: '', selectedColor: '' }));
     setPage(1);
     if (sub === 'all') {
       searchParams.delete('sub');
@@ -197,14 +198,14 @@ export const AccessoriesPage: React.FC = () => {
     },
   ];
 
-  const availableSizes = useMemo(() => {
-    const sizeSet = new Set<string>();
+  const availableFeatures = useMemo(() => {
+    const featureSet = new Set<string>();
     const source =
       activeSubCategory === 'all'
         ? accessoriesProducts
         : accessoriesProducts.filter((p) => p.subCategory === activeSubCategory);
-    source.forEach((p) => p.sizes.forEach((s) => sizeSet.add(s)));
-    return Array.from(sizeSet);
+    source.forEach((p) => (p.filterTags || []).forEach((tag) => featureSet.add(tag)));
+    return Array.from(featureSet);
   }, [activeSubCategory]);
 
   const availableColors = useMemo(() => {
@@ -222,16 +223,20 @@ export const AccessoriesPage: React.FC = () => {
       .filter((p) => {
         if (activeSubCategory !== 'all' && p.subCategory !== activeSubCategory) return false;
 
-        if (
-          filters.searchQuery &&
-          !p.name.toLowerCase().includes(filters.searchQuery.toLowerCase()) &&
-          !p.productCode.toLowerCase().includes(filters.searchQuery.toLowerCase()) &&
-          !p.shortDescription.toLowerCase().includes(filters.searchQuery.toLowerCase())
-        ) {
-          return false;
+        if (filters.searchQuery) {
+          const q = filters.searchQuery.toLowerCase();
+          const matchesSearch =
+            p.name.toLowerCase().includes(q) ||
+            p.productCode.toLowerCase().includes(q) ||
+            p.shortDescription.toLowerCase().includes(q) ||
+            p.material.toLowerCase().includes(q) ||
+            (p.filterTags || []).some((t) => t.toLowerCase().includes(q));
+          if (!matchesSearch) return false;
         }
 
-        if (filters.selectedSize && !p.sizes.includes(filters.selectedSize)) return false;
+        if (filters.selectedFeature && !(p.filterTags || []).includes(filters.selectedFeature)) {
+          return false;
+        }
         if (filters.selectedColor && !p.colors.includes(filters.selectedColor)) return false;
 
         return true;
@@ -391,8 +396,10 @@ export const AccessoriesPage: React.FC = () => {
         <ProductFilterSearch
           filters={filters}
           onFilterChange={handleFilterChange}
-          availableSizes={availableSizes}
+          availableFeatures={availableFeatures}
           availableColors={availableColors}
+          featureLabel="All Types & Features"
+          colorLabel="All Finishes"
           totalResults={filteredProducts.length}
         />
 
@@ -419,7 +426,7 @@ export const AccessoriesPage: React.FC = () => {
             <div className="flex justify-center gap-3 pt-2">
               <button
                 onClick={() =>
-                  handleFilterChange({ searchQuery: '', selectedSize: '', selectedColor: '' })
+                  handleFilterChange({ searchQuery: '', selectedFeature: '', selectedColor: '' })
                 }
                 className="px-5 py-2.5 bg-[#FDAA27] text-[#12100E] text-xs font-semibold uppercase tracking-wider hover:bg-[#E5971C] transition-colors cursor-pointer"
               >

@@ -16,6 +16,10 @@ import {
 const CATEGORY_LABEL_MAP: Record<string, string> = {
   gearwear: 'Gearwear — All Collections',
   gloves: 'Gearwear — Gloves & Handwear',
+  impact: 'Gearwear — Impact & Armor Gloves',
+  hivis: 'Gearwear — High-Visibility Gloves',
+  utility: 'Gearwear — Utility & Mechanics Gloves',
+  touchscreen: 'Gearwear — Touchscreen Gloves',
   jackets: 'Gearwear — Jackets & Outerwear',
   pants: 'Gearwear — Trousers & Workwear',
   vests: 'Gearwear — Vests & Mid-Layers',

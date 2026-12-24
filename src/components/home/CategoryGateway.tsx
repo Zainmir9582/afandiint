@@ -69,7 +69,7 @@ export const CategoryGateway: React.FC = () => {
             {/* Top Background Image with Subtle Parallax & Overlay */}
             <div className="relative h-64 sm:h-72 w-full overflow-hidden">
               <img
-                src="/images/gearwear/tactical_gloves.jpg"
+                src="/images/gearwear/gloves-02-3.webp"
                 alt="AFANDI Gearwear Division"
                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out opacity-85"
               />

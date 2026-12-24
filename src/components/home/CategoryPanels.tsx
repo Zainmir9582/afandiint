@@ -89,7 +89,7 @@ export const CategoryPanels: React.FC = () => {
           <div className="lg:col-span-6">
             <div className="rounded-xs overflow-hidden border border-[#E3D8C8] shadow-md">
               <ImageFallback
-                src="/images/gearwear/tactical_gloves.jpg"
+                src="/images/gearwear/gloves-02-3.webp"
                 alt="AFANDI INTERNATIONAL Gearwear and Gloves"
                 aspectRatio="aspect-4/3"
                 className="w-full h-auto object-cover hover:scale-103 transition-transform duration-700"

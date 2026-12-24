@@ -36,7 +36,7 @@ export const CategoryCards: React.FC = () => {
             {/* Background Image */}
             <div className="absolute inset-0 z-0">
               <ImageFallback
-                src="/images/gearwear/banner.jpg"
+                src="/images/gearwear/gloves-02-3.webp"
                 alt="AFANDI INTERNATIONAL Tactical & Industrial Gearwear Collection"
                 aspectRatio="aspect-square"
                 className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"

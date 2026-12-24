@@ -5,27 +5,31 @@ import { ProductFilterState } from '../../types/product';
 interface ProductFilterSearchProps {
   filters: ProductFilterState;
   onFilterChange: (newFilters: Partial<ProductFilterState>) => void;
-  availableSizes: string[];
+  availableFeatures: string[];
   availableColors: string[];
+  featureLabel?: string;
+  colorLabel?: string;
   totalResults: number;
 }
 
 export const ProductFilterSearch: React.FC<ProductFilterSearchProps> = ({
   filters,
   onFilterChange,
-  availableSizes,
+  availableFeatures,
   availableColors,
+  featureLabel = 'All Types & Features',
+  colorLabel = 'All Colors',
   totalResults,
 }) => {
   const hasActiveFilters =
     filters.searchQuery !== '' ||
-    filters.selectedSize !== '' ||
+    filters.selectedFeature !== '' ||
     filters.selectedColor !== '';
 
   const resetFilters = () => {
     onFilterChange({
       searchQuery: '',
-      selectedSize: '',
+      selectedFeature: '',
       selectedColor: '',
       sortBy: 'featured',
     });
@@ -41,7 +45,7 @@ export const ProductFilterSearch: React.FC<ProductFilterSearchProps> = ({
             type="text"
             value={filters.searchQuery}
             onChange={(e) => onFilterChange({ searchQuery: e.target.value })}
-            placeholder="Search by product name or code..."
+            placeholder="Search by product name, code, or material..."
             aria-label="Search products"
             className="w-full pl-10 pr-16 py-2.5 text-sm bg-[#181512] border border-[#28231D] text-[#FAF6F0] placeholder:text-[#9E9486]/70 focus:outline-none focus:border-[#FDAA27] transition-colors"
           />
@@ -56,20 +60,20 @@ export const ProductFilterSearch: React.FC<ProductFilterSearchProps> = ({
           )}
         </div>
 
-        {/* Size Filter */}
+        {/* Product Type / Feature Filter */}
         <div className="md:col-span-3">
           <select
-            value={filters.selectedSize}
-            onChange={(e) => onFilterChange({ selectedSize: e.target.value })}
-            aria-label="Filter by size"
+            value={filters.selectedFeature}
+            onChange={(e) => onFilterChange({ selectedFeature: e.target.value })}
+            aria-label="Filter by type or feature"
             className="w-full px-3.5 py-2.5 text-sm bg-[#181512] border border-[#28231D] text-[#FAF6F0] focus:outline-none focus:border-[#FDAA27] transition-colors cursor-pointer"
           >
             <option value="" className="bg-[#181512]">
-              All Sizes
+              {featureLabel}
             </option>
-            {availableSizes.map((size) => (
-              <option key={size} value={size} className="bg-[#181512]">
-                Size: {size}
+            {availableFeatures.map((feature) => (
+              <option key={feature} value={feature} className="bg-[#181512]">
+                {feature}
               </option>
             ))}
           </select>
@@ -84,7 +88,7 @@ export const ProductFilterSearch: React.FC<ProductFilterSearchProps> = ({
             className="w-full px-3.5 py-2.5 text-sm bg-[#181512] border border-[#28231D] text-[#FAF6F0] focus:outline-none focus:border-[#FDAA27] transition-colors cursor-pointer"
           >
             <option value="" className="bg-[#181512]">
-              All Finishes
+              {colorLabel}
             </option>
             {availableColors.map((color) => (
               <option key={color} value={color} className="bg-[#181512]">

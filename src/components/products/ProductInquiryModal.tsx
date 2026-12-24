@@ -25,7 +25,6 @@ export const ProductInquiryModal: React.FC<ProductInquiryModalProps> = ({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [selectedSize, setSelectedSize] = useState(product.sizes[0] || '');
   const [selectedColor, setSelectedColor] = useState(product.colors[0] || '');
   const [message, setMessage] = useState(
     `Please send product information, technical specifications, and availability for ${product.name} (${product.productCode}).`
@@ -36,7 +35,6 @@ export const ProductInquiryModal: React.FC<ProductInquiryModalProps> = ({
   const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
-    setSelectedSize(product.sizes[0] || '');
     setSelectedColor(product.colors[0] || '');
     setMessage(
       `Please send product information, technical specifications, and availability for ${product.name} (${product.productCode}).`
@@ -66,7 +64,6 @@ export const ProductInquiryModal: React.FC<ProductInquiryModalProps> = ({
       `Product: ${product.name}`,
       `Reference Code: ${product.productCode}`,
       `Category: ${product.subCategoryTitle || product.category}`,
-      selectedSize ? `Preferred Size: ${selectedSize}` : '',
       selectedColor ? `Preferred Finish: ${selectedColor}` : '',
       name.trim() ? `Client Name: ${name.trim()}` : '',
       phone.trim() ? `Phone: ${phone.trim()}` : '',
@@ -119,7 +116,6 @@ export const ProductInquiryModal: React.FC<ProductInquiryModalProps> = ({
           Product: product.name,
           'Reference Code': product.productCode,
           Category: product.subCategoryTitle || product.category,
-          'Preferred Size': selectedSize || 'Standard',
           'Preferred Finish': selectedColor || 'Standard',
           Message: message.trim(),
         }),
@@ -219,48 +215,26 @@ export const ProductInquiryModal: React.FC<ProductInquiryModalProps> = ({
               </div>
             )}
 
-            {/* Quick Size & Finish Selection */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {product.sizes.length > 0 && (
-                <div className="space-y-1.5">
-                  <label htmlFor="pi-size" className="block text-xs font-medium text-[#9E9486]">
-                    Size Option
-                  </label>
-                  <select
-                    id="pi-size"
-                    value={selectedSize}
-                    onChange={(e) => setSelectedSize(e.target.value)}
-                    className="w-full px-3 py-2.5 text-sm bg-[#12100E] border border-[#28231D] text-[#FAF6F0] focus:outline-none focus:border-[#FDAA27]"
-                  >
-                    {product.sizes.map((sz) => (
-                      <option key={sz} value={sz}>
-                        {sz}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-
-              {product.colors.length > 0 && (
-                <div className="space-y-1.5">
-                  <label htmlFor="pi-color" className="block text-xs font-medium text-[#9E9486]">
-                    Color Finish
-                  </label>
-                  <select
-                    id="pi-color"
-                    value={selectedColor}
-                    onChange={(e) => setSelectedColor(e.target.value)}
-                    className="w-full px-3 py-2.5 text-sm bg-[#12100E] border border-[#28231D] text-[#FAF6F0] focus:outline-none focus:border-[#FDAA27]"
-                  >
-                    {product.colors.map((clr) => (
-                      <option key={clr} value={clr}>
-                        {clr}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-            </div>
+            {/* Quick Color Finish Selection */}
+            {product.colors.length > 0 && (
+              <div className="space-y-1.5">
+                <label htmlFor="pi-color" className="block text-xs font-medium text-[#9E9486]">
+                  Color Finish
+                </label>
+                <select
+                  id="pi-color"
+                  value={selectedColor}
+                  onChange={(e) => setSelectedColor(e.target.value)}
+                  className="w-full px-3 py-2.5 text-sm bg-[#12100E] border border-[#28231D] text-[#FAF6F0] focus:outline-none focus:border-[#FDAA27]"
+                >
+                  {product.colors.map((clr) => (
+                    <option key={clr} value={clr}>
+                      {clr}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             {/* Client Details */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

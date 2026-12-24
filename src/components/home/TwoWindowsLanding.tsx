@@ -30,7 +30,7 @@ export const TwoWindowsLanding: React.FC = () => {
       title: 'Gloves & Handwear',
       badge: 'FEATURED / 4 MODELS',
       description: 'Tactical duty operator gloves, full-grain cowhide work gloves, weatherproof thermal grip & precision mechanics.',
-      image: '/images/gearwear/tactical_gloves.jpg',
+      image: '/images/gearwear/gloves-02-3.webp',
       icon: ShieldCheck,
       count: gearwearProducts.filter(p => p.subCategory === 'gloves').length,
       sampleItems: ['Tactical Duty Operator', 'Reinforced Cowhide Artisan', 'All-Weather Thermal Grip', 'Precision Mechanic']
@@ -40,7 +40,7 @@ export const TwoWindowsLanding: React.FC = () => {
       title: 'Jackets & Outerwear',
       badge: '3-LAYER SHELL',
       description: 'Atelier weatherproof field jackets with hydrophobic lining and articulated sleeves.',
-      image: '/images/gearwear/jacket.jpg',
+      image: '/images/gearwear/gloves-01-1.webp',
       icon: Compass,
       count: gearwearProducts.filter(p => p.subCategory === 'jackets').length,
       sampleItems: ['Atelier Field Jacket', 'Weatherproof Membrane Shell']
@@ -50,7 +50,7 @@ export const TwoWindowsLanding: React.FC = () => {
       title: 'Trousers & Workwear',
       badge: '4-WAY STRETCH',
       description: 'Minimalist cargo trousers with concealed low-profile utility pockets and DWR finish.',
-      image: '/images/gearwear/pants.jpg',
+      image: '/images/gearwear/gloves-06-1.webp',
       icon: Layers,
       count: gearwearProducts.filter(p => p.subCategory === 'pants').length,
       sampleItems: ['Minimalist Cargo Trousers', 'Ergonomic Flex Twill']
@@ -60,7 +60,7 @@ export const TwoWindowsLanding: React.FC = () => {
       title: 'Vests & Mid-Layers',
       badge: 'THERMAL CORE',
       description: 'Ultra-lightweight micro-down thermal gilets for streamlined autumn & winter layering.',
-      image: '/images/gearwear/banner.jpg',
+      image: '/images/gearwear/gloves-13-1.webp',
       icon: Pocket,
       count: gearwearProducts.filter(p => p.subCategory === 'vests').length,
       sampleItems: ['Insulated Lightweight Gilet', 'Micro-Loft Core Vest']
@@ -179,7 +179,7 @@ export const TwoWindowsLanding: React.FC = () => {
               {/* Window Header Stage with Background Imagery */}
               <div className="relative h-64 sm:h-72 w-full overflow-hidden border-b border-[#2D2720]">
                 <img
-                  src="/images/gearwear/tactical_gloves.jpg"
+                  src="/images/gearwear/gloves-02-3.webp"
                   alt="AFANDI Gearwear Division"
                   className="w-full h-full object-cover object-center group-hover:scale-104 transition-transform duration-700 ease-out opacity-75"
                 />

@@ -197,17 +197,25 @@ export const ProductDetailPage: React.FC = () => {
           <div className="lg:col-span-6 lg:sticky lg:top-28 space-y-4">
             <div
               onClick={() => setIsZoomModalOpen(true)}
-              className="relative overflow-hidden bg-[#0E0C0A] aspect-4/3 border border-[#28231D] group cursor-zoom-in"
+              className={`relative overflow-hidden aspect-4/3 border border-[#28231D] group cursor-zoom-in ${
+                product.imageContain
+                  ? 'bg-[radial-gradient(circle_at_center,#2B251E_0%,#181512_65%,#12100E_100%)]'
+                  : 'bg-[#0E0C0A]'
+              }`}
               title="Click for full screen zoom inspection"
             >
               <ImageFallback
                 src={galleryImages[activeImageIndex]}
                 alt={`${product.name} (${product.productCode}) — ${product.subCategoryTitle || product.category} view ${activeImageIndex + 1}`}
                 aspectRatio="aspect-4/3"
+                objectFit={product.imageContain ? 'contain' : 'cover'}
+                containerBg={product.imageContain ? 'bg-transparent' : 'bg-[#181512]'}
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                className={`w-full h-full group-hover:scale-[1.03] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  product.imageContain ? 'p-4 sm:p-6 drop-shadow-[0_18px_28px_rgba(0,0,0,0.6)]' : ''
+                }`}
               />
 
               {/* Gallery Slider Arrows */}
@@ -271,9 +279,15 @@ export const ProductDetailPage: React.FC = () => {
                       src={img}
                       alt={`${product.name} thumbnail ${idx + 1}`}
                       aspectRatio="aspect-4/3"
+                      objectFit={product.imageContain ? 'contain' : 'cover'}
+                      containerBg={
+                        product.imageContain
+                          ? 'bg-[radial-gradient(circle_at_center,#2B251E_0%,#181512_80%,#12100E_100%)]'
+                          : 'bg-[#181512]'
+                      }
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full"
                     />
                   </button>
                 ))}
@@ -339,25 +353,9 @@ export const ProductDetailPage: React.FC = () => {
               </ul>
             </div>
 
-            {/* Sizing & Finishes */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 font-sans">
-              <div className="space-y-2.5">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9E9486]">
-                  Available Sizes
-                </h2>
-                <div className="flex flex-wrap gap-2">
-                  {product.sizes.map((sz) => (
-                    <span
-                      key={sz}
-                      className="px-3 py-1.5 text-xs font-mono tabular-nums bg-[#181512] text-[#FAF6F0] border border-[#28231D]"
-                    >
-                      {sz}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-2.5">
+            {/* Color Finishes (Size option removed per catalog specification) */}
+            {product.colors.length > 0 && (
+              <div className="space-y-2.5 font-sans">
                 <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9E9486]">
                   Color Finishes
                 </h2>
@@ -372,7 +370,7 @@ export const ProductDetailPage: React.FC = () => {
                   ))}
                 </div>
               </div>
-            </div>
+            )}
 
             {/* Technical Specification Table */}
             {product.specifications && (

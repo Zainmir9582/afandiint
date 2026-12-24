@@ -7,6 +7,8 @@ interface ImageFallbackProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   fallbackText?: string;
   className?: string;
   aspectRatio?: string;
+  objectFit?: 'cover' | 'contain';
+  containerBg?: string;
 }
 
 export const ImageFallback: React.FC<ImageFallbackProps> = ({
@@ -15,6 +17,8 @@ export const ImageFallback: React.FC<ImageFallbackProps> = ({
   fallbackText,
   className = '',
   aspectRatio = 'aspect-4/3',
+  objectFit = 'cover',
+  containerBg = 'bg-[#181512]',
   loading = 'eager',
   decoding = 'async',
   ...props
@@ -38,7 +42,7 @@ export const ImageFallback: React.FC<ImageFallbackProps> = ({
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#181512] ${className}`}>
+    <div className={`relative overflow-hidden ${containerBg} ${className}`}>
       <img
         src={src}
         alt={alt}
@@ -46,7 +50,9 @@ export const ImageFallback: React.FC<ImageFallbackProps> = ({
         loading={loading}
         decoding={decoding}
         onError={() => setHasError(true)}
-        className="w-full h-full object-cover"
+        className={`w-full h-full ${
+          objectFit === 'contain' ? 'object-contain p-2.5' : 'object-cover'
+        }`}
         {...props}
       />
     </div>

@@ -44,8 +44,8 @@ export const HomePage: React.FC = () => {
       id: 'gearwear',
       title: 'GEARWEAR',
       to: '/gearwear',
-      image: '/images/gearwear/tactical_gloves.jpg',
-      alt: 'AFANDI INTERNATIONAL Gearwear — Workwear Gloves, Jackets & Trousers',
+      image: '/images/gearwear/gearwear_profile.jpg',
+      alt: 'AFANDI INTERNATIONAL Gearwear — Protective Gloves & Outerwear with AFANDI Logo',
     },
     {
       id: 'accessories',
@@ -108,13 +108,14 @@ export const HomePage: React.FC = () => {
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
-                className="w-full h-full object-cover object-center opacity-85 group-hover:opacity-100 group-hover:scale-[1.03] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
               />
 
               {/* Measured Contrast Scrim */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#12100E]/92 via-[#12100E]/30 to-[#12100E]/15 transition-opacity duration-300 group-hover:opacity-90"
+                className="absolute inset-0 bg-gradient-to-t from-[#12100E]/90 via-[#12100E]/25 to-[#12100E]/15 transition-opacity duration-300 group-hover:opacity-90"
               />
 
               {/* Centered Division Name with Clean Hairline Rule */}

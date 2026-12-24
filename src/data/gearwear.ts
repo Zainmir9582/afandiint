@@ -1,252 +1,232 @@
 import { Product } from '../types/product';
 
 export const gearwearProducts: Product[] = [
-  // --- GLOVES SUB-CATEGORY (HIGHLIGHTED) ---
   {
-    id: "gearwear-gl-001",
-    name: "AFANDI Tactical Duty Operator Gloves",
-    slug: "tactical-duty-operator-gloves",
-    category: "gearwear",
-    subCategory: "gloves",
-    subCategoryTitle: "Tactical & Duty Gloves",
-    shortDescription: "Heavy-duty technical duty gloves engineered with carbon-reinforced knuckle shield, synthetic grip palm, and brass lanyard grommet.",
-    longDescription: "Engineered for uncompromising hand protection, tactility, and operational endurance. The AFANDI Tactical Duty Operator Gloves feature high-density molded knuckle defense, double-layer silicone-treated grip palms, and breathable neoprene wrist closures. Designed for tactical professionals, outdoor expeditions, and demanding mechanical tasks.",
-    material: "Reinforced Clarino™ Synthetic Suede, Carbon Composite Knuckle Shell, Neoprene Cuff",
-    sizes: ["S (7)", "M (8)", "L (9)", "XL (10)", "2XL (11)"],
-    colors: ["Obsidian Tactical", "Graphite & Bronze Stitch", "Desert Sand"],
+    id: 'gearwear-af-gl-01',
+    name: 'AFANDI Red & Blue Air-Mesh Impact Gloves',
+    slug: 'afandi-red-blue-air-mesh-impact-gloves',
+    category: 'gearwear',
+    subCategory: 'gloves',
+    subCategoryTitle: 'Impact & Mechanics Gloves',
+    shortDescription:
+      'Dual-tone red and royal blue breathable air-mesh glove with grey synthetic suede palm, padded wear zones, molded finger guards, and touchscreen index tip.',
+    longDescription:
+      'Built for demanding workshop, logistics, and mechanical handling, the AFANDI Red & Blue Air-Mesh Impact Gloves pair high-airflow perforated mesh uppers with a reinforced grey synthetic suede palm. Raised black and white molded guards protect the fingers while a textured black padded band reinforces the knuckles. Silver reflective finger trim improves visibility, and the conductive black index fingertip lets wearers operate touchscreens without removing their gloves.',
+    material:
+      'Breathable Air-Mesh Upper, Grey Synthetic Suede Palm, Textured Knuckle Band & Molded Finger Guards',
+    colors: ['Red & Royal Blue / Grey Palm'],
     features: [
-      "Carbon Composite Ergonomic Knuckle Impact Shield",
-      "Double-Reinforced Palm Panels with Micro-Grip Traction",
-      "Touchscreen-Compatible Thumb & Index Finger Tips",
-      "Heavy-Duty Solid Brass Lanyard Grommet & Quick Clip",
-      "Adjustable Hook-and-Loop Neoprene Wrist Lockdown",
-      "Breathable Fourchettes Between Fingers for Sweat Reduction"
+      'Breathable Red & Royal Blue Perforated Air-Mesh Back',
+      'Grey Synthetic Suede Palm with Black Padded Reinforcement Zones',
+      'Molded Black & White Finger Impact Guards Across All Four Fingers',
+      'Silver Reflective Trim Bands at Finger Base',
+      'Touchscreen-Compatible Black Index Fingertip Patch',
+      'Adjustable Hook-and-Loop Wrist Strap with AFANDI INT. Branding & Pull Loop',
     ],
-    productCode: "AF-GW-GL-01",
-    additionalNotes: "Tested and rated to EN 388 Level 4 Abrasion & Level 2 Cut Resistance.",
-    coverImage: "/images/gearwear/tactical_gloves.jpg",
+    filterTags: [
+      'Impact & Armor',
+      'Breathable Mesh',
+      'Reinforced Palm',
+      'Touchscreen',
+      'Utility & Mechanics',
+    ],
+    productCode: 'AF-GL-01',
+    additionalNotes:
+      'Photographed from both palm-and-back and paired-palm angles to show reinforcement stitching clearly. Custom branding and colorways available on inquiry.',
+    coverImage: '/images/gearwear/gloves-01-1.webp',
     gallery: [
-      "/images/gearwear/tactical_gloves.jpg",
-      "/images/gearwear/leather_craft_gloves.jpg",
-      "/images/gearwear/banner.jpg"
+      '/images/gearwear/gloves-01-1.webp',
+      '/images/gearwear/gloves-01-2.webp',
     ],
     featured: true,
+    imageContain: true,
     specifications: {
-      "Protection Standard": "EN 388:2016 (4121X)",
-      "Palm Material": "Clarino™ 0.8mm Synthetic Leather",
-      "Knuckle Shield": "High-Impact Carbon Composite",
-      "Closure": "Precision Molded TPR with Neoprene",
-      "Weight": "165g per pair (Size L)"
-    }
+      'Model Code': 'AF-GL-01',
+      'Upper Construction': 'Red & Royal Blue Air-Mesh with Knuckle Padding',
+      'Palm Surface': 'Grey Synthetic Suede with Black Padded Patches',
+      'Finger Protection': 'Raised Molded TPR Impact Strips',
+      'Special Feature': 'Touchscreen Index Tip & Reflective Finger Bands',
+      'Cuff Closure': 'Hook-and-Loop Wrist Strap with Pull Loop',
+    },
   },
   {
-    id: "gearwear-gl-002",
-    name: "AFANDI Reinforced Cowhide Craftsmanship Work Gloves",
-    slug: "reinforced-cowhide-craftsmanship-work-gloves",
-    category: "gearwear",
-    subCategory: "gloves",
-    subCategoryTitle: "Leather Work Gloves",
-    shortDescription: "Premium full-grain cowhide artisan work gloves with keystone thumb, gathered elastic wrist, and heat-resistant Kevlar® stitching.",
-    longDescription: "Crafted for traditional craftsmanship, industrial fabrication, and rugged field durability. The AFANDI Reinforced Cowhide Work Gloves are crafted from selected top-grain cowhide leather with a supple wax treatment that molds to the wearer's hand over time. Double-stitched with Kevlar® thread across high-stress palm and thumb zones.",
-    material: "100% Top-Grain Cowhide Leather with Kevlar® Heat-Resistant Threading",
-    sizes: ["M (8)", "L (9)", "XL (10)", "2XL (11)"],
-    colors: ["Saddle Amber", "Warm Whiskey", "Aged Tan"],
+    id: 'gearwear-af-gl-02',
+    name: 'AFANDI Hi-Vis Yellow Knuckle Armor Gloves',
+    slug: 'afandi-hi-vis-yellow-knuckle-armor-gloves',
+    category: 'gearwear',
+    subCategory: 'gloves',
+    subCategoryTitle: 'Heavy-Duty Impact Gloves',
+    shortDescription:
+      'Heavy-duty black work glove equipped with full neon yellow molded TPR knuckle and finger armor, thumb guard, textured grip palms, and reflective stripe.',
+    longDescription:
+      'Engineered for high-impact industrial, rigging, and heavy handling environments, the AFANDI Hi-Vis Yellow Knuckle Armor Gloves deliver comprehensive dorsal protection without restricting grip movement. High-visibility neon yellow and black TPR guards shield the knuckles, fingers, and thumb back, paired with a diagonal silver reflective band across the upper hand. On the palm side, charcoal textured leather-grain overlays reinforce the palm, thumb crotch, and every fingertip.',
+    material:
+      'Heavy-Duty Stretch Fabric, Textured Synthetic Palm Overlays & Molded TPR Armor',
+    colors: ['Black & Hi-Vis Yellow'],
     features: [
-      "100% Selected Full-Grain Cowhide Leather",
-      "Reinforced Gunn Cut Pattern with Keystone Thumb for Natural Grip",
-      "Heavy-Duty Kevlar® Thread Stitching on High-Wear Zones",
-      "Shirred Elastic Wrist Cuff for Secure Fit and Debris Exclusion",
-      "Embossed AFANDI Artisanal Insignia",
-      "Brass D-Ring for Tool Belt Hanging"
+      'Full Neon Yellow & Black Molded TPR Knuckle Shield',
+      'Segmented TPR Impact Strips Along All Fingers',
+      'Integrated Neon Yellow TPR Thumb Back Guard',
+      'Charcoal Textured Leather-Grain Reinforced Palm & Fingertips',
+      'Diagonal Silver Reflective Visibility Stripe on Back of Hand',
+      'Wide Elastic Cuff with Hook-and-Loop AFANDI INT. Wrist Strap',
     ],
-    productCode: "AF-GW-GL-02",
-    additionalNotes: "Natural moisture and light heat resistant. Condition regularly with leather balm.",
-    coverImage: "/images/gearwear/leather_craft_gloves.jpg",
+    filterTags: [
+      'Impact & Armor',
+      'High-Visibility',
+      'Reflective',
+      'Reinforced Palm',
+      'Heavy Duty',
+    ],
+    productCode: 'AF-GL-02',
+    additionalNotes:
+      'Includes front armor view and full paired-palm view highlighting reinforced fingertips and thumb guard wrap.',
+    coverImage: '/images/gearwear/gloves-02-3.webp',
     gallery: [
-      "/images/gearwear/leather_craft_gloves.jpg",
-      "/images/gearwear/tactical_gloves.jpg",
-      "/images/gearwear/banner.jpg"
+      '/images/gearwear/gloves-02-3.webp',
+      '/images/gearwear/gloves-02-2.webp',
     ],
     featured: true,
+    imageContain: true,
     specifications: {
-      "Leather Grade": "A-Grade 1.2mm Full-Grain Cowhide",
-      "Stitching": "Para-Aramid Kevlar® Double Thread",
-      "Thumb Cut": "Ergonomic Keystone Ergonomy",
-      "Wrist Style": "Elastic Shirred Slip-On with D-Ring",
-      "Weight": "180g per pair"
-    }
+      'Model Code': 'AF-GL-02',
+      'Dorsal Protection': 'Molded TPR Knuckle, Finger & Thumb Armor',
+      'Palm Surface': 'Charcoal Textured Leather-Grain Overlays',
+      'Fingertips': 'Double-Stitched Reinforced Tip Caps',
+      'Visibility': 'Hi-Vis Neon Yellow + Diagonal Reflective Strip',
+      'Cuff Closure': 'Elasticated Cuff with Hook-and-Loop Strap',
+    },
   },
   {
-    id: "gearwear-gl-003",
-    name: "AFANDI All-Weather Thermal Grip Gloves",
-    slug: "all-weather-thermal-grip-gloves",
-    category: "gearwear",
-    subCategory: "gloves",
-    subCategoryTitle: "Weatherproof Grip Gloves",
-    shortDescription: "Waterproof and windproof thermal outdoor gloves with 3M Thinsulate™ fleece core and honeycomb silicone grip.",
-    longDescription: "Built to perform in freezing, wet conditions without sacrificing hand dexterity. The AFANDI All-Weather Thermal Grip Gloves combine a hydrophobic outer shell with an internal waterproof breathable membrane and 3M Thinsulate™ fleece insulation.",
-    material: "Ripstop Softshell Membrane, 3M Thinsulate™ 100g, Silicone Honeycomb Grip",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Obsidian Black", "Olive Drab", "Slate Grey"],
+    id: 'gearwear-af-gl-03',
+    name: 'AFANDI Orange Air-Mesh Silicone Grip Gloves',
+    slug: 'afandi-orange-air-mesh-silicone-grip-gloves',
+    category: 'gearwear',
+    subCategory: 'gloves',
+    subCategoryTitle: 'Hi-Vis Grip & Impact Gloves',
+    shortDescription:
+      'High-visibility orange and light grey air-mesh glove with orange silicone dot-grid palm pads, red/black finger guards, and touchscreen index fingertip.',
+    longDescription:
+      'Combining secure slip resistance with high-airflow comfort, the AFANDI Orange Air-Mesh Silicone Grip Gloves are designed for tool control and active utility work. The back pairs bright safety orange and light grey perforated mesh with molded red, black, and white finger impact guards. Inside, a matte black synthetic suede palm features orange silicone dot-matrix grip pads over high-contact zones alongside a conductive index fingertip for touchscreen use.',
+    material:
+      'Safety Orange & Grey Perforated Air-Mesh, Black Synthetic Suede & Silicone Grip Pads',
+    colors: ['Safety Orange & Grey / Black Palm'],
     features: [
-      "100% Windproof & Waterproof Breathable Membrane",
-      "3M Thinsulate™ 100g Micro-Fiber Thermal Core",
-      "Full-Palm Honeycomb Silicone Anti-Slip Print",
-      "Extended Gaiter Cuff with One-Hand Drawcord",
-      "Pre-Curved Athletic Hand Shaping"
+      'Dual-Tone Safety Orange & Light Grey Perforated Air-Mesh Back',
+      'Orange Silicone Dot-Matrix Anti-Slip Palm & Thumb Grip Pads',
+      'Molded Red, Black & White TPR Finger Impact Guards',
+      'Touchscreen-Compatible Matte Black Index Fingertip',
+      'Orange Air-Mesh Thumb Wrap for Improved Ventilation',
+      'Hook-and-Loop Wrist Strap with AFANDI INT. Logo & Pull Loop',
     ],
-    productCode: "AF-GW-GL-03",
-    additionalNotes: "Ideal for sub-zero operations, outdoor inspection, and winter transit.",
-    coverImage: "/images/gearwear/tactical_gloves.jpg",
-    gallery: [
-      "/images/gearwear/tactical_gloves.jpg",
-      "/images/gearwear/leather_craft_gloves.jpg"
+    filterTags: [
+      'Impact & Armor',
+      'High-Visibility',
+      'Silicone Grip',
+      'Breathable Mesh',
+      'Touchscreen',
     ],
-    featured: false,
-    specifications: {
-      "Insulation": "100g 3M Thinsulate™",
-      "Temperature Rating": "Down to -15°C (5°F)",
-      "Waterproofing": "10,000mm Internal Membrane",
-      "Palm": "High-Tack Silicone Grid"
-    }
-  },
-  {
-    id: "gearwear-gl-004",
-    name: "AFANDI Precision Mechanic Utility Gloves",
-    slug: "precision-mechanic-utility-gloves",
-    category: "gearwear",
-    subCategory: "gloves",
-    subCategoryTitle: "Precision Utility Gloves",
-    shortDescription: "Ultra-dexterous breathable workshop gloves designed for high tactile sensitivity, assembly, and maintenance.",
-    longDescription: "When finger dexterity and fine touch control are critical, the Precision Mechanic Glove provides second-skin feel with reliable puncture and abrasion resistance. Featuring 0.6mm micro-suede palms and flexible 4-way stretch spandex uppers.",
-    material: "0.6mm Micro-Suede Palm, 4-Way Spandex, Low-Profile TPR Pull Tab",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Charcoal & Gold", "Stealth Black"],
-    features: [
-      "0.6mm Ultra-Thin High-Sensitivity Synthetic Palm",
-      "Seamless Rolled Fingertips for Maximum Tactility",
-      "4-Way Stretch Breathable Backing for Cool Operation",
-      "Reinforced Thumb Saddle for Tool Handle Friction",
-      "Machine Washable Synthetic Construction"
-    ],
-    productCode: "AF-GW-GL-04",
-    additionalNotes: "Optimized for assembly lines, electrical maintenance, and equipment tuning.",
-    coverImage: "/images/gearwear/leather_craft_gloves.jpg",
-    gallery: [
-      "/images/gearwear/leather_craft_gloves.jpg",
-      "/images/gearwear/tactical_gloves.jpg"
-    ],
-    featured: false,
-    specifications: {
-      "Dexterity Rating": "Level 5 (Maximum EN 420 standard)",
-      "Palm Thickness": "0.6mm Micro-Suede",
-      "Weight": "95g per pair"
-    }
-  },
-
-  // --- JACKETS SUB-CATEGORY ---
-  {
-    id: "gearwear-001",
-    name: "AFANDI Atelier All-Weather Field Jacket",
-    slug: "atelier-all-weather-field-jacket",
-    category: "gearwear",
-    subCategory: "jackets",
-    subCategoryTitle: "Jackets & Outerwear",
-    shortDescription: "Thoughtfully designed weatherproof field jacket in warm bronze tone with hydrophobic technical lining.",
-    longDescription: "The AFANDI Atelier Field Jacket unites functional weather protection with refined minimalist style. Crafted from a 3-layer weatherproof membrane with a subtle matte texture, it features concealed magnetic storm flaps, articulated sleeve construction, and warm bronze hardware details. Designed to transition effortlessly from natural landscapes to contemporary urban environments.",
-    material: "3-Layer Hydrophobic Cotton-Polyester Blend with Matte Weather Barrier",
-    sizes: ["S", "M", "L", "XL", "2XL"],
-    colors: ["Warm Bronze", "Ivory Stone", "Deep Charcoal"],
-    features: [
-      "100% Waterproof & Wind-Resistant 3-Layer Construction",
-      "Concealed Storm Flap with Premium Magnetic Fasteners",
-      "Ergonomic Articulated Sleeves for Unrestricted Motion",
-      "Soft Microfleece-Lined Stand Collar & Handwarmer Pockets",
-      "Internal Zippered Passport & Tablet Pocket",
-      "Warm Bronze Anodized Zipper Pulls"
-    ],
-    productCode: "AF-GW-001",
-    additionalNotes: "Crafted in accordance with ISO 11092 material quality standards.",
-    coverImage: "/images/banners/hero.jpg",
-    gallery: [
-      "/images/banners/hero.jpg",
-      "/images/gearwear/banner.jpg",
-      "/images/company/quality.jpg"
-    ],
+    productCode: 'AF-GL-03',
+    additionalNotes:
+      'Ideal for assembly, site inspection, warehouse operations, and general utility handling requiring high grip.',
+    coverImage: '/images/gearwear/gloves-03-1.webp',
+    gallery: ['/images/gearwear/gloves-03-1.webp'],
     featured: true,
+    imageContain: true,
     specifications: {
-      "Waterproof Rating": "20,000mm Hydrostatic Head",
-      "Breathability": "15,000 g/m²/24h",
-      "Weight": "720g (Size L)",
-      "Care": "Gentle machine wash cold / Line dry"
-    }
+      'Model Code': 'AF-GL-03',
+      'Upper Construction': 'Orange & Grey Perforated Air-Mesh',
+      'Palm Surface': 'Black Synthetic Suede with Orange Silicone Dots',
+      'Finger Protection': 'Molded Red / Black / White TPR Strips',
+      'Special Feature': 'Touchscreen Index Tip & Anti-Slip Grip Grid',
+      'Cuff Closure': 'Adjustable Hook-and-Loop Strap with Pull Loop',
+    },
   },
-
-  // --- TROUSERS / PANTS SUB-CATEGORY ---
   {
-    id: "gearwear-002",
-    name: "AFANDI Minimalist Cargo Trousers",
-    slug: "minimalist-cargo-trousers",
-    category: "gearwear",
-    subCategory: "pants",
-    subCategoryTitle: "Trousers & Workwear",
-    shortDescription: "Refined 4-way stretch trousers with concealed utility pockets and tailored ergonomic fit.",
-    longDescription: "Designed for individuals who value both clean aesthetics and practical utility. The AFANDI Minimalist Cargo Trousers incorporate 4-way flex twill with discreetly integrated low-profile side pockets. Triple-stitched seams ensure longevity without visual bulk.",
-    material: "65% Fine Technical Cotton, 32% Polyester Twill, 3% Spandex Flex",
-    sizes: ["30R", "32R", "34R", "36R", "38R"],
-    colors: ["Soft Charcoal", "Muted Taupe", "Deep Olive"],
+    id: 'gearwear-af-gl-06',
+    name: 'AFANDI Black & Orange Reflective Utility Gloves',
+    slug: 'afandi-black-orange-reflective-utility-gloves',
+    category: 'gearwear',
+    subCategory: 'gloves',
+    subCategoryTitle: 'Utility & Mechanics Gloves',
+    shortDescription:
+      'Flexible black and safety orange mechanics work glove with articulated contrast-stitch palm, silver reflective piping, and breathable stretch upper.',
+    longDescription:
+      'Designed for all-day comfort and fine hand flexibility, the AFANDI Black & Orange Reflective Utility Gloves skip bulky armor in favor of a streamlined, ergonomic profile. The matte black synthetic suede palm features orange contrast double-stitch flex channels that bend naturally with the hand, while the stretch-knit upper combines bright orange and black panels accented with clean silver reflective piping across the knuckles and finger joints.',
+    material: 'Matte Black Synthetic Suede Palm & Orange/Black Stretch Textile Upper',
+    colors: ['Black & Safety Orange'],
     features: [
-      "4-Way Stretch Twill for Superior Day-Long Comfort",
-      "Low-Profile Concealed Thigh Utility Pockets",
-      "Water-Repellent DWR Finish",
-      "Tailored Tapered Leg Silhouette",
-      "Reinforced Rear Seat and Inseam Stitching"
+      'Low-Profile High-Dexterity Mechanics & Utility Cut',
+      'Matte Black Synthetic Suede Palm with Orange Contrast Flex Stitching',
+      'Silver Reflective Piping Along Knuckle Line & Finger Joints',
+      'Breathable Ribbed Black & Orange Stretch Back Panels',
+      'Reinforced Elastic Wrist Cuff for Debris Protection',
+      'Hook-and-Loop Closure Strap with Red-Trimmed AFANDI INT. Badge',
     ],
-    productCode: "AF-GW-002",
-    additionalNotes: "Features hidden elastic side waistband inserts for active comfort.",
-    coverImage: "/images/gearwear/pants.jpg",
-    gallery: [
-      "/images/gearwear/pants.jpg",
-      "/images/gearwear/banner.jpg"
+    filterTags: [
+      'High-Visibility',
+      'Reflective',
+      'Utility & Mechanics',
+      'Breathable Mesh',
     ],
+    productCode: 'AF-GL-06',
+    additionalNotes:
+      'Streamlined construction tailored for mechanics, drivers, field technicians, and everyday workshop tasks.',
+    coverImage: '/images/gearwear/gloves-06-1.webp',
+    gallery: ['/images/gearwear/gloves-06-1.webp'],
     featured: true,
+    imageContain: true,
     specifications: {
-      "Fabric Weight": "290 gsm Fine Twill",
-      "Abrasion Test": "50,000 Cycles",
-      "Inseam": "32 inch regular"
-    }
+      'Model Code': 'AF-GL-06',
+      'Upper Construction': 'Stretch Knit Textile with Reflective Piping',
+      'Palm Surface': 'Black Synthetic Suede with Articulated Stitching',
+      'Profile': 'Flexible Low-Profile Utility Fit',
+      'Visibility': 'Safety Orange Panels + Silver Reflective Trim',
+      'Cuff Closure': 'Elastic Wrist with Hook-and-Loop Strap',
+    },
   },
-
-  // --- VESTS / GILET SUB-CATEGORY ---
   {
-    id: "gearwear-003",
-    name: "AFANDI Insulated Lightweight Gilet",
-    slug: "insulated-lightweight-gilet",
-    category: "gearwear",
-    subCategory: "vests",
-    subCategoryTitle: "Vests & Mid-Layers",
-    shortDescription: "Ultra-light thermal insulation gilet with warm micro-down filling and tailored collar.",
-    longDescription: "Provides essential core thermal warmth for cool autumn mornings and layered winter dressing. Filled with lightweight synthetic micro-down that retains heat while remaining slim enough to wear under structured coats.",
-    material: "100% Matte Recycled Polyester Shell with Synthetic Micro-Loft Core",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Ivory White", "Deep Earth Brown", "Warm Bronze"],
+    id: 'gearwear-af-gl-13',
+    name: 'AFANDI Orange & Charcoal Reinforced Work Gloves',
+    slug: 'afandi-orange-charcoal-reinforced-work-gloves',
+    category: 'gearwear',
+    subCategory: 'gloves',
+    subCategoryTitle: 'Reinforced Utility Work Gloves',
+    shortDescription:
+      'Durable safety orange ribbed-knit work glove with charcoal grey synthetic suede palm, reinforced thumb saddle, grey fingertip caps, and dual AFANDI branding.',
+    longDescription:
+      'Built to handle repetitive gripping and abrasive surfaces, the AFANDI Orange & Charcoal Reinforced Work Gloves pair a flexible ribbed safety orange upper with a sturdy charcoal grey synthetic suede palm. Double-row orange contrast stitching creates structured flex channels across the palm, while reinforced grey suede wraps the index thumb edge and upper fingertips. Finished with a wide black elastic cuff, molded triangular AFANDI patch, and AFANDI INT. wrist strap.',
+    material:
+      'Ribbed High-Visibility Orange Knit, Black Stretch Band & Charcoal Synthetic Suede',
+    colors: ['Safety Orange & Charcoal Grey'],
     features: [
-      "Micro-Loft Thermal Insulation Core",
-      "Sleek Collarless Profile for Effortless Layering",
-      "Invisible Zippered Hand Pockets",
-      "High-Drop Rear Hem for Lower Back Warmth"
+      'Ribbed Safety Orange Stretch Upper with Black Knuckle Band',
+      'Charcoal Grey Synthetic Suede Palm with Orange Contrast Channels',
+      'Reinforced Thumb Saddle & Index Edge Wear Strip',
+      'Grey Suede Reinforced Index & Middle Fingertips',
+      'Wide Black Elastic Wrist Cuff with Hook-and-Loop Lockdown',
+      'Dual Branding: Molded Triangular AFANDI Patch & AFANDI INT. Strap',
     ],
-    productCode: "AF-GW-003",
-    additionalNotes: "Packs compactly for travel convenience.",
-    coverImage: "/images/gearwear/banner.jpg",
-    gallery: [
-      "/images/gearwear/banner.jpg",
-      "/images/banners/hero.jpg"
+    filterTags: [
+      'High-Visibility',
+      'Reinforced Palm',
+      'Utility & Mechanics',
+      'Heavy Duty',
     ],
+    productCode: 'AF-GL-13',
+    additionalNotes:
+      'Designed for demanding construction, yard work, material handling, and maintenance crews.',
+    coverImage: '/images/gearwear/gloves-13-1.webp',
+    gallery: ['/images/gearwear/gloves-13-1.webp'],
     featured: true,
+    imageContain: true,
     specifications: {
-      "Weight": "310g",
-      "Fill Power Equivalent": "650 FP Micro-Loft"
-    }
-  }
+      'Model Code': 'AF-GL-13',
+      'Upper Construction': 'Ribbed Safety Orange Stretch Knit & Black Band',
+      'Palm Surface': 'Charcoal Grey Synthetic Suede',
+      'Reinforcement': 'Thumb Side Wear Strip & Reinforced Fingertips',
+      'Branding': 'Molded Triangular AFANDI Patch & Wrist Strap',
+      'Cuff Closure': 'Wide Elastic Cuff with Hook-and-Loop Strap',
+    },
+  },
 ];

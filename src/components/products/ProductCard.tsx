@@ -15,14 +15,24 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       className="group flex flex-col h-full bg-[#181512] border border-[#28231D] hover:border-[#FDAA27]/70 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FDAA27]"
     >
       {/* Product Photography Stage */}
-      <div className="relative overflow-hidden bg-[#0E0C0A] aspect-4/3 border-b border-[#28231D]">
+      <div
+        className={`relative overflow-hidden aspect-4/3 border-b border-[#28231D] ${
+          product.imageContain
+            ? 'bg-[radial-gradient(circle_at_center,#2B251E_0%,#181512_65%,#12100E_100%)]'
+            : 'bg-[#0E0C0A]'
+        }`}
+      >
         <ImageFallback
           src={product.coverImage}
           alt={`${product.name} — ${product.subCategoryTitle || product.category} (${product.productCode})`}
           aspectRatio="aspect-4/3"
+          objectFit={product.imageContain ? 'contain' : 'cover'}
+          containerBg={product.imageContain ? 'bg-transparent' : 'bg-[#181512]'}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          className={`w-full h-full group-hover:scale-[1.04] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            product.imageContain ? 'p-3 opacity-100 drop-shadow-[0_14px_22px_rgba(0,0,0,0.55)]' : 'opacity-90 group-hover:opacity-100'
+          }`}
         />
       </div>
 

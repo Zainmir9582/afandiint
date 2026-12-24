@@ -14,14 +14,16 @@ export interface Product {
   shortDescription: string;
   longDescription: string;
   material: string;
-  sizes: string[];
+  sizes?: string[];
   colors: string[];
   features: string[];
+  filterTags?: string[];
   productCode: string;
   additionalNotes: string;
   coverImage: string;
   gallery: string[];
   featured?: boolean;
+  imageContain?: boolean;
   specifications?: Record<string, string>;
 }
 
@@ -29,7 +31,7 @@ export interface ProductFilterState {
   searchQuery: string;
   category: 'all' | ProductCategory;
   subCategory?: string;
-  selectedSize: string;
+  selectedFeature: string;
   selectedColor: string;
   sortBy: 'featured' | 'name-asc' | 'name-desc' | 'code';
 }

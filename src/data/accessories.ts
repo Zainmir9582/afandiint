@@ -22,6 +22,7 @@ export const accessoriesProducts: Product[] = [
       "Hand-Burnished and Waxed Edges for Long Life",
       "Subtle Debossed AFANDI Maker's Stamp"
     ],
+    filterTags: ["Leather Goods", "RFID Shield"],
     productCode: "AF-AC-WL-01",
     additionalNotes: "Shipped in custom luxury presentation gift packaging with certificate of leather origin.",
     coverImage: "/images/accessories/edc_wallet.jpg",
@@ -55,6 +56,7 @@ export const accessoriesProducts: Product[] = [
       "Smooth YKK® Metal Zipper with Leather Puller",
       "External Quick-Access Slip Pocket"
     ],
+    filterTags: ["Leather Goods", "Everyday Carry"],
     productCode: "AF-AC-003",
     additionalNotes: "Hand-finished edge painting.",
     coverImage: "/images/accessories/banner.jpg",
@@ -90,6 +92,7 @@ export const accessoriesProducts: Product[] = [
       "Custom Warm Bronze Metal Buckles and Zipper Hardware",
       "Luggage Pass-Through Sleeve for Travel Suitcases"
     ],
+    filterTags: ["Weather Resistant", "Travel & Carry", "Leather Goods"],
     productCode: "AF-AC-001",
     additionalNotes: "Includes a protective cotton dust bag for long-term storage.",
     coverImage: "/images/accessories/backpack.jpg",
@@ -124,6 +127,7 @@ export const accessoriesProducts: Product[] = [
       "Dedicated Suspended 15\" Laptop Vault",
       "Removable Sternum Strap with Magnetic Clasp"
     ],
+    filterTags: ["Weather Resistant", "Travel & Carry", "Everyday Carry"],
     productCode: "AF-AC-BG-02",
     additionalNotes: "Coated with fluorocarbon-free hydrophobic finish.",
     coverImage: "/images/accessories/banner.jpg",
@@ -158,6 +162,7 @@ export const accessoriesProducts: Product[] = [
       "Subtle Stretch Webbing for All-Day Comfort",
       "Infinitely Adjustable Holeless Closure"
     ],
+    filterTags: ["Webbing & Utility", "Bronze Hardware"],
     productCode: "AF-AC-002",
     additionalNotes: "Delivered in a signature AFANDI gift presentation box.",
     coverImage: "/images/accessories/banner.jpg",
@@ -188,6 +193,7 @@ export const accessoriesProducts: Product[] = [
       "Tensile Strength Rated to 2,000 lbs",
       "Smooth Matte Anodized Scratch-Resistant Finish"
     ],
+    filterTags: ["Webbing & Utility", "Heavy Duty"],
     productCode: "AF-AC-BT-02",
     additionalNotes: "Compatible with standard belt loops and MOLLE attachments.",
     coverImage: "/images/accessories/banner.jpg",
@@ -222,6 +228,7 @@ export const accessoriesProducts: Product[] = [
       "Supplied with 3 Heavy Solid Brass Split Rings",
       "Natural Patina Evolution with Daily Handling"
     ],
+    filterTags: ["Bronze Hardware", "Everyday Carry"],
     productCode: "AF-AC-HW-01",
     additionalNotes: "Non-magnetic and highly resistant to salt atmosphere corrosion.",
     coverImage: "/images/accessories/edc_wallet.jpg",
